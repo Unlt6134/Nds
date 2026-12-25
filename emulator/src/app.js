@@ -2764,6 +2764,8 @@ romInput.addEventListener("change", () => {
   if (cartName) cartName.textContent = selectedCartridgeFile ? selectedCartridgeFile.name.slice(0, 32) : "КАРТРИДЖ НЕ ВСТАВЛЕН";
   const cardStatus = $("cardStatus");
   if (cardStatus) cardStatus.textContent = selectedCartridgeFile ? "КАРТА ВСТАВЛЕНА" : "Нет карты";
+  const dsCardMessage = $("dsCardMessage");
+  if (dsCardMessage) dsCardMessage.textContent = selectedCartridgeFile ? selectedCartridgeFile.name.slice(0,30) : "Карта DS не вставлена";
   if (cartShell) cartShell.classList.toggle("cartridge-inserted", Boolean(selectedCartridgeFile));
   if (playButton) playButton.disabled = !selectedCartridgeFile;
   if (selectedCartridgeFile) setStatus("Картридж вставлен · готов к запуску");
@@ -2772,6 +2774,8 @@ $("chooseCartridge")?.addEventListener("click", () => romInput.click());
 $("homeCartridge")?.addEventListener("click", () => romInput.click());
 $("playGameBtn")?.addEventListener("click", () => selectedCartridgeFile ? loadRom(selectedCartridgeFile) : romInput.click());
 $("homeSettings")?.addEventListener("click", () => advancedToggleBtn.click());
+$("dsBrightness")?.addEventListener("click", () => { const frame=$("dsDevice"); const levels=["1","2","3","4"]; const next=((Number(frame?.dataset.brightness)||1)%4)+1; if(frame) frame.dataset.brightness=String(next); document.documentElement.style.setProperty("--ds-screen-brightness",String(.78+next*.055)); setStatus(`Яркость экрана: ${next}/4`); });
+$("dsAlarm")?.addEventListener("click", () => setStatus("Будильник: настройка доступна в системных настройках"));
 $("homePicto")?.addEventListener("click", () => setStatus("PictoChat доступен после загрузки совместимого приложения"));
 $("homeDownload")?.addEventListener("click", () => setStatus("Download Play · выбери картридж с поддержкой этой функции"));
 $("openLidBtn")?.addEventListener("click", () => {
@@ -2792,10 +2796,31 @@ $("powerToggle")?.addEventListener("click", () => {
 });
 const homeClock = $("homeClock");
 const homeDate = $("homeDate");
+const calendarGrid = $("calendarGrid");
 const updateHomeClock = () => {
   const now = new Date();
   if (homeClock) homeClock.textContent = now.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
-  if (homeDate) homeDate.textContent = now.toLocaleDateString("ru-RU",{day:"numeric",month:"long"});
+  if (homeDate) homeDate.textContent = now.toLocaleDateString("ru-RU",{month:"long",year:"numeric"}).toLocaleUpperCase("ru-RU");
+  const hourHand = document.querySelector(".hour-hand");
+  const minuteHand = document.querySelector(".minute-hand");
+  if (hourHand) hourHand.style.transform = `rotate(${(now.getHours()%12)*30+now.getMinutes()/2}deg)`;
+  if (minuteHand) minuteHand.style.transform = `rotate(${now.getMinutes()*6}deg)`;
+  if (calendarGrid) {
+    const year = now.getFullYear(), month = now.getMonth();
+    const firstDay = new Date(year, month, 1).getDay();
+    const count = new Date(year, month + 1, 0).getDate();
+    calendarGrid.innerHTML = "";
+    for (let i=0;i<firstDay;i++) { const blank=document.createElement("span"); blank.setAttribute("aria-hidden","true"); calendarGrid.append(blank); }
+    for (let day=1;day<=count;day++) {
+      const cell=document.createElement("span");
+      cell.textContent=String(day);
+      const weekday=(firstDay+day-1)%7;
+      if (weekday===0) cell.classList.add("sun");
+      if (weekday===6) cell.classList.add("sat");
+      if (day===now.getDate()) cell.classList.add("today");
+      calendarGrid.append(cell);
+    }
+  }
 };
 updateHomeClock();
 setInterval(updateHomeClock,15000);
