@@ -2752,6 +2752,18 @@ function tick(now) {
 }
 
 romInput.addEventListener("change", () => loadRom(romInput.files[0]));
+window.addEventListener("message", async (event) => {
+  if (event.origin !== location.origin || !event.data) return;
+  if (event.data.type === "POCKET_DS_LOAD_ROM" && event.data.bytes) {
+    try { await loadRom(new File([event.data.bytes], event.data.name || "game.nds", {type:"application/octet-stream"})); }
+    catch (error) { setStatus("Ошибка загрузки игры: " + (error?.message || error)); }
+  }
+  if (event.data.type === "POCKET_DS_KEY" && event.data.key) {
+    const key=String(event.data.key), code=key.length===1?key.toUpperCase().charCodeAt(0):({ArrowUp:38,ArrowDown:40,ArrowLeft:37,ArrowRight:39,Enter:13,Shift:16}[key]||0);
+    window.dispatchEvent(new KeyboardEvent(event.data.action==="up"?"keyup":"keydown",{key,code:key.length===1?"Key"+key.toUpperCase():key,keyCode:code,which:code,bubbles:true}));
+  }
+});
+
 
 ciaInput.addEventListener("change", () => {
   installCiaFile(ciaInput.files[0]);

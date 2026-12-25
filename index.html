@@ -1,156 +1,21 @@
 <!doctype html>
-<html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111827">
-  <meta name="description" content="Pocket DS — браузерная консоль Nintendo DS. Запускай собственные ROM-файлы и homebrew в браузере.">
-  <title>Pocket DS — Browser Console</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #0c111b;
-      --panel: #151e2d;
-      --panel-2: #1d293b;
-      --line: #2b3a50;
-      --ink: #edf3fa;
-      --muted: #9eacbf;
-      --accent: #9ce3ce;
-      --accent-ink: #10251f;
-      --gold: #f0c77b;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background:
-        radial-gradient(ellipse at 50% -15%, rgba(84, 125, 163, .22), transparent 55%),
-        var(--bg);
-      color: var(--ink);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-    a { color: var(--accent); }
-    .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 42px; }
-    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
-    .brand { display: flex; align-items: center; gap: 13px; min-width: 0; }
-    .mark {
-      width: 48px; height: 48px; border: 2px solid #64748b; border-radius: 15px;
-      display: grid; place-items: center; background: linear-gradient(145deg, #34465d, #172234);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 8px 24px rgba(0,0,0,.24);
-      font-size: 24px;
-    }
-    .brand-name { font-weight: 850; letter-spacing: .11em; font-size: 17px; }
-    .brand-sub { color: var(--muted); font-size: 11px; letter-spacing: .17em; margin-top: 3px; }
-    .tag { border: 1px solid var(--line); background: rgba(21,30,45,.8); color: var(--muted); border-radius: 999px; padding: 8px 12px; font-size: 12px; white-space: nowrap; }
-    .intro { margin-bottom: 18px; }
-    h1 { margin: 0 0 8px; font-size: clamp(27px, 5vw, 42px); letter-spacing: -.04em; }
-    .intro p { color: var(--muted); line-height: 1.65; margin: 0; max-width: 720px; }
-    .console-shell {
-      padding: 12px; border: 1px solid #42536b; border-radius: 24px;
-      background: linear-gradient(145deg, #27364b, #121b29 70%);
-      box-shadow: 0 25px 70px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.12);
-    }
-    .console-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 3px 5px 12px; color: #b6c4d5; font-size: 11px; letter-spacing: .14em; }
-    .lights { display:flex; gap:6px; align-items:center; }
-    .light { height:7px; width:7px; border-radius:50%; background:#7892a9; box-shadow:0 0 10px rgba(156,227,206,.3); }
-    .screen-frame { overflow: hidden; border-radius: 14px; background: #070b12; border: 1px solid #060a10; }
-    iframe { display:block; width:100%; height: min(78vh, 880px); min-height: 620px; border:0; background:#080d15; }
-    .console-bottom { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 5px 2px; color:#aab8ca; font-size:12px; }
-    .launch {
-      display:inline-flex; justify-content:center; align-items:center; gap:8px;
-      padding:11px 16px; border-radius:12px; background:var(--accent); color:var(--accent-ink);
-      text-decoration:none; font-weight:800; font-size:14px; border:0;
-    }
-    .launch:hover { filter:brightness(1.05); }
-    .info-grid { display:grid; grid-template-columns: 1.1fr 1fr; gap:14px; margin-top:18px; }
-    .card { border:1px solid var(--line); border-radius:18px; padding:18px; background:rgba(21,30,45,.78); }
-    .card h2 { margin:0 0 10px; font-size:15px; }
-    .card p, .card li { color:var(--muted); font-size:13px; line-height:1.6; }
-    .card p { margin:0; }
-    .card ol { margin:0; padding-left:19px; }
-    .card li + li { margin-top:5px; }
-    .keys { display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; }
-    kbd { border:1px solid #46566b; border-bottom-width:2px; border-radius:7px; padding:4px 8px; background:#111a28; color:#dce7f3; font:600 11px ui-monospace, monospace; }
-    .note { margin-top:14px; border-left:3px solid var(--gold); padding:10px 13px; background:rgba(240,199,123,.07); color:#c6b99f; font-size:12px; line-height:1.6; border-radius:0 10px 10px 0; }
-    footer { display:flex; flex-wrap:wrap; gap:8px 18px; justify-content:space-between; margin-top:20px; color:#78879b; font-size:11px; line-height:1.6; }
-    footer a { color:#a7d8cb; }
-    @media (max-width: 700px) {
-      .wrap { width:min(100% - 20px, 1120px); padding-top:16px; }
-      header { margin-bottom:18px; }
-      .tag { font-size:10px; padding:7px 9px; }
-      .console-shell { padding:7px; border-radius:18px; }
-      .console-top { padding:3px 4px 9px; }
-      iframe { height: 76vh; min-height: 570px; }
-      .console-bottom { align-items:flex-start; flex-direction:column; padding:10px 4px 3px; }
-      .launch { width:100%; }
-      .info-grid { grid-template-columns:1fr; gap:10px; }
-      .card { padding:15px; }
-    }
-  </style>
-</head>
-<body>
-  <main class="wrap">
-    <header>
-      <div class="brand">
-        <div class="mark" aria-hidden="true">▣</div>
-        <div>
-          <div class="brand-name">POCKET DS</div>
-          <div class="brand-sub">BROWSER CONSOLE</div>
-        </div>
-      </div>
-      <div class="tag">Nintendo DS · WebAssembly</div>
-    </header>
-
-    <section class="intro">
-      <h1>Твоя DS — прямо в браузере.</h1>
-      <p>Загрузи совместимый файл игры в окне эмулятора ниже. Игры не входят в этот сайт: используй собственные файлы, на которые у тебя есть право, или бесплатные homebrew-проекты.</p>
-    </section>
-
-    <section class="console-shell" aria-label="Окно эмулятора Nintendo DS">
-      <div class="console-top">
-        <span>POCKET DS / PLAY MODE</span>
-        <span class="lights" aria-label="Эмулятор"><i class="light"></i><i class="light"></i><i class="light"></i></span>
-      </div>
-      <div class="screen-frame">
-        <iframe
-          src="./emulator/index.html"
-          title="Pilas-melonDS — эмулятор Nintendo DS"
-          loading="eager"
-          referrerpolicy="no-referrer"
-          allow="autoplay; fullscreen; gamepad"
-          allowfullscreen>
-        </iframe>
-      </div>
-      <div class="console-bottom">
-        <span>Эмулятор работает с файлов этого сайта — отдельный внешний сайт не нужен.</span>
-        <a class="launch" href="./emulator/index.html" target="_blank" rel="noopener noreferrer">Открыть эмулятор отдельно ↗</a>
-      </div>
-    </section>
-
-    <section class="info-grid">
-      <article class="card">
-        <h2>Как запустить игру</h2>
-        <ol>
-          <li>Внутри окна эмулятора найди загрузку ROM и выбери файл <b>.nds</b>, <b>.dsi</b> или <b>.srl</b>.</li>
-          <li>Дождись загрузки, затем запусти игру в самом эмуляторе.</li>
-          <li>На телефоне используй сенсорные элементы управления; нижний экран DS принимает касания.</li>
-        </ol>
-      </article>
-      <article class="card">
-        <h2>Управление и сохранения</h2>
-        <p>Поддерживаются клавиатура, геймпад и сенсорный ввод. На компьютере назначения клавиш можно посмотреть и изменить в панели Inputs самого эмулятора. Сохранения и состояние игры хранятся браузером.</p>
-        <div class="keys" aria-label="Ввод">
-          <kbd>Keyboard</kbd><kbd>Gamepad</kbd><kbd>Touchscreen</kbd>
-        </div>
-      </article>
-    </section>
-
-    <div class="note">Если встроенное окно пустое или не запускается, нажми «Открыть эмулятор отдельно». На некоторых телефонах браузеру может понадобиться горизонтальная ориентация или полноэкранный режим. Не загружай в репозиторий ROM-файлы.</div>
-
-    <footer>
-      <span>Оболочка Pocket DS · размещена на GitHub Pages.</span>
-      <span>Движок эмулятора: <a href="https://github.com/josepilas/pilas-melonds" target="_blank" rel="noopener noreferrer">Pilas-melonDS</a> · лицензия MPL-2.0.</span>
-    </footer>
-  </main>
-</body>
-</html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#11131a"><title>Pocket DS — портативная консоль</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 5%,#303b4e,#171d29 48%,#0d1119);color:#eef3f8;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}.page{width:min(920px,calc(100% - 20px));margin:auto;padding:20px 0 38px}.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.logo{font-weight:900;letter-spacing:.14em}.logo small{display:block;color:#9daabd;font-size:10px;letter-spacing:.2em}.pill{border:1px solid #465267;border-radius:99px;padding:7px 10px;color:#c1cada;font-size:10px}h1{font-size:clamp(23px,4vw,34px);margin:0 0 5px}.lead{color:#aab6c8;font-size:13px;margin:0 0 18px}.machine{width:min(680px,100%);margin:auto;perspective:1200px;filter:drop-shadow(0 26px 35px #0008)}.lid-wrap{position:relative;z-index:2;transform-origin:bottom;transition:transform .65s cubic-bezier(.2,.8,.2,1)}.machine.open .lid-wrap{transform:rotateX(-8deg)}.lid{background:linear-gradient(145deg,#d9e0e9,#9daabd 55%,#7d8ba0);border:2px solid #65748b;border-bottom:5px solid #6d7b90;border-radius:23px 23px 12px 12px;padding:13px 16px 15px;box-shadow:inset 0 2px 3px #fff9,inset 0 -7px 12px #43516855}.camrow{height:12px;display:flex;justify-content:center;gap:8px;margin-bottom:7px}.cam{height:5px;width:5px;border-radius:50%;background:#364152;box-shadow:0 0 0 2px #8c9aaf}.screenframe{background:#171c25;border:5px solid #333c4b;border-radius:8px;padding:5px}.display{height:clamp(235px,50vw,365px);background:#05080c;overflow:hidden;position:relative}.display iframe{width:100%;height:100%;border:0;display:block;background:#05080c}.sleep{position:absolute;inset:0;background:linear-gradient(145deg,#182637,#070b12);display:grid;place-items:center;text-align:center;color:#a6b8c8;pointer-events:none;transition:opacity .25s}.sleep strong{display:block;color:#e4edf5;font-size:19px;margin-bottom:6px}.sleep span{font-size:12px}.machine.on .sleep{opacity:0}.caption{text-align:center;color:#435065;font-size:9px;letter-spacing:.24em;margin-top:8px;font-weight:800}.hinge{height:17px;margin:-2px 28px 0;background:linear-gradient(#697990,#c0c9d6 45%,#75839a);border:1px solid #68778d;border-radius:0 0 9px 9px}.base{position:relative;margin-top:-1px;background:linear-gradient(150deg,#d5dce6,#aab6c7 56%,#8998ad);border:2px solid #68788f;border-radius:13px 13px 27px 27px;padding:20px 18px;box-shadow:inset 0 2px 4px #fff9,inset 0 -9px 18px #45536b55}.power{position:absolute;right:15px;top:12px;border:1px solid #718097;border-radius:10px;background:#7d8ca2;color:white;font-size:8px;padding:3px 8px}.deck{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:8px}.dpad{width:100px;height:100px;position:relative;margin:auto}.dpad button{position:absolute;width:33px;height:33px;border-radius:6px;background:linear-gradient(145deg,#404958,#202936);border:1px solid #131a24;color:#e5ebf2;box-shadow:0 3px 0 #111722}.dpad .up{top:0;left:34px}.dpad .down{bottom:0;left:34px}.dpad .left{left:0;top:34px}.dpad .right{right:0;top:34px}.dpad .center{left:34px;top:34px;background:#303a49}.face{display:grid;grid-template-columns:40px 40px;gap:8px;justify-content:center;transform:rotate(-25deg)}.face button{width:40px;height:40px;border-radius:50%;border:1px solid #344052;background:linear-gradient(145deg,#566477,#293546);color:#fff;font-weight:800;box-shadow:0 4px 0 #566174}.face button:first-child{transform:translateY(10px)}.face button:last-child{transform:translateY(-10px)}.centerkeys{display:flex;justify-content:center;gap:10px;margin-top:13px}.key{border:1px solid #66758a;background:linear-gradient(#e0e6ee,#a6b3c5);border-radius:20px;padding:6px 12px;color:#354052;font-size:9px;font-weight:900}.slotarea{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:17px auto 0}.slot{width:105px;height:14px;border-radius:4px;background:#374253;border:2px solid #697990;box-shadow:inset 0 3px 4px #111b}.cart{width:75px;height:91px;border-radius:7px 7px 3px 3px;background:linear-gradient(130deg,#7a9dba,#35546e);border:2px solid #9aafc4;box-shadow:0 5px 10px #0005;display:grid;place-items:center;color:#f1f6fb;transition:transform .35s}.cart:before{content:"";position:absolute;top:-7px;width:48px;height:8px;background:#536f88;border:1px solid #9aafc4;border-bottom:0;border-radius:4px 4px 0 0}.cart{position:relative}.cart.inserted{transform:translateY(28px) scale(.8);opacity:.2}.cartlabel{font-size:8px;letter-spacing:.1em;text-align:center;font-weight:900;overflow-wrap:anywhere;padding:4px}.cartlabel b{display:block;font-size:22px;margin-bottom:5px}.action{border:1px solid #5b6b82;border-radius:11px;padding:10px 13px;background:linear-gradient(#f0f3f8,#b8c4d4);color:#243044;font-weight:800;font-size:11px;box-shadow:0 3px 0 #66758b}.primary{background:linear-gradient(#bdf3e1,#82cdb5);border-color:#76b59f;color:#163b31}.action:disabled{opacity:.4}.row{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}.status{text-align:center;color:#aab7c8;font-size:12px;min-height:20px;margin-top:13px}.panel{max-width:680px;margin:18px auto 0;background:#171f2d;border:1px solid #344257;border-radius:16px;padding:15px}.panel h2{font-size:14px;margin:0 0 7px}.panel p,.details{font-size:12px;line-height:1.6;color:#aab7c8;margin:0}.details{text-align:center;color:#8998ad;margin:12px auto;max-width:680px}input[type=file]{display:none}@media(max-width:540px){.page{padding-top:13px}.pill{font-size:8px}.lid{padding:9px 10px 11px}.display{height:clamp(210px,58vw,290px)}.base{padding:17px 9px}.dpad{transform:scale(.82)}.face{transform:scale(.82) rotate(-25deg)}.slot{width:78px}.cart{width:65px;height:82px}.slotarea{gap:7px}}
+</style></head><body><main class="page">
+<header class="head"><div class="logo">POCKET DS<small>ТВОЯ ПОРТАТИВНАЯ КОНСОЛЬ</small></div><div class="pill">ДВОЙНОЙ ЭКРАН · ВЕБ-ВЕРСИЯ</div></header>
+<h1>Открой. Вставь. Играй.</h1><p class="lead">Открой крышку, вставь свой картридж и включи игру.</p>
+<section class="machine" id="machine"><div class="lid-wrap"><div class="lid"><div class="camrow"><i class="cam"></i><i class="cam"></i><i class="cam"></i></div><div class="screenframe"><div class="display"><iframe id="emu" title="Эмулятор Nintendo DS" src="./emulator/index.html"></iframe><div class="sleep" id="sleep"><div><strong>Pocket DS</strong><span>Нажми «Открыть консоль»</span></div></div></div></div><div class="caption">DUAL SCREEN · POCKET EDITION</div></div></div><div class="hinge"></div>
+<div class="base"><button class="power" id="power">POWER</button><div class="deck"><div class="dpad"><button class="up" data-key="ArrowUp">▲</button><button class="left" data-key="ArrowLeft">◀</button><button class="center">·</button><button class="right" data-key="ArrowRight">▶</button><button class="down" data-key="ArrowDown">▼</button></div><div><div class="centerkeys"><button class="key" data-key="Shift">SELECT</button><button class="key" data-key="Enter">START</button></div></div><div class="face"><button data-key="x">X</button><button data-key="a">A</button><button data-key="y">Y</button><button data-key="b">B</button></div></div><div class="centerkeys"><button class="key" id="hinge">ОТКРЫТЬ КОНСОЛЬ</button><button class="key" id="close">ЗАКРЫТЬ</button></div></div></section>
+<div class="slotarea"><div class="cart" id="cart"><div class="cartlabel" id="cartlabel"><b>▣</b>GAME CARD</div></div><div class="slot"></div><button class="action" id="choose">ВЫБРАТЬ КАРТРИДЖ</button><input id="rom" type="file" accept=".nds,.dsi,.srl,application/octet-stream"></div>
+<div class="row"><button class="action primary" id="start" disabled>ВКЛЮЧИТЬ ИГРУ ▶</button><button class="action" id="eject" disabled>ИЗВЛЕЧЬ КАРТРИДЖ</button></div><div class="status" id="status">Консоль выключена · выбери файл игры</div>
+<section class="panel"><h2>Как играть</h2><p>Выбери файл .nds, .dsi или .srl. После вставки картриджа нажми «Включить игру». Игровые экраны и настройки эмулятора появятся на дисплее. На телефоне доступны сенсорные кнопки эмулятора.</p></section><p class="details">Используй только файлы игр, которыми вправе пользоваться, и бесплатные homebrew-проекты. Игры не входят в комплект. Движок: Pilas-melonDS (MPL-2.0).</p></main>
+<script>
+const machine=document.getElementById('machine'),sleep=document.getElementById('sleep'),frame=document.getElementById('emu'),file=document.getElementById('rom'),cart=document.getElementById('cart'),label=document.getElementById('cartlabel'),status=document.getElementById('status'),start=document.getElementById('start'),eject=document.getElementById('eject');let opened=false,powered=false,romFile=null,inserted=false;
+function say(t){status.textContent=t}function openConsole(){opened=true;machine.classList.add('open');document.getElementById('hinge').textContent='КОНСОЛЬ ОТКРЫТА';say(powered?'Консоль включена':'Крышка открыта · вставь картридж')}function closeConsole(){opened=false;powered=false;machine.classList.remove('open','on');sleep.style.opacity='1';document.getElementById('hinge').textContent='ОТКРЫТЬ КОНСОЛЬ';say('Консоль закрыта · режим сна')}function powerOn(){if(!opened)openConsole();powered=!powered;machine.classList.toggle('on',powered);sleep.style.opacity=powered?'0':'1';say(powered?(inserted?'Питание включено · запускай игру':'Питание включено · вставь картридж'):'Консоль выключена')}
+document.getElementById('hinge').onclick=()=>opened?closeConsole():openConsole();document.getElementById('close').onclick=closeConsole;document.getElementById('power').onclick=powerOn;document.getElementById('choose').onclick=()=>file.click();
+file.onchange=()=>{romFile=file.files&&file.files[0];if(!romFile)return;inserted=true;cart.classList.add('inserted');label.innerHTML='<b>▣</b>'+romFile.name.replace(/[<>&"]/g,'').slice(0,22);start.disabled=false;eject.disabled=false;openConsole();say('Картридж вставлен: '+romFile.name)};
+eject.onclick=()=>{romFile=null;inserted=false;file.value='';cart.classList.remove('inserted');label.innerHTML='<b>▣</b>GAME CARD';start.disabled=true;eject.disabled=true;say('Картридж извлечён')};
+start.onclick=async()=>{if(!romFile)return;if(!opened)openConsole();if(!powered)powerOn();say('Загружаем картридж…');try{const bytes=await romFile.arrayBuffer();frame.contentWindow.postMessage({type:'POCKET_DS_LOAD_ROM',name:romFile.name,bytes},location.origin,[bytes]);say('Игра отправлена в эмулятор · подожди загрузку')}catch(e){say('Ошибка передачи игры: '+e.message)}};
+document.querySelectorAll('[data-key]').forEach(btn=>{const key=btn.dataset.key;const send=action=>frame.contentWindow.postMessage({type:'POCKET_DS_KEY',key,action},location.origin);btn.onpointerdown=e=>{e.preventDefault();send('down')};['pointerup','pointercancel','pointerleave'].forEach(ev=>btn.addEventListener(ev,()=>send('up')))});
+</script></body></html>
