@@ -7,6 +7,55 @@ body.power-off .screen-glass canvas,body.power-off .system-overlay{opacity:0!imp
 .cart-shell.cartridge-inserted{background:#647f8e;box-shadow:inset 0 3px 5px #1f2c3b}
 .cart-shell.cartridge-inserted .cart-card{animation:cart-in .35s ease-out}
 @keyframes cart-in{from{transform:translateY(-13px)}to{transform:translateY(0)}}
+
+/* DS Lite hardware proportions and separated controls */
+.ds-device{width:min(560px,100%);filter:drop-shadow(0 22px 24px #0008)}
+.ds-lid{padding:18px 18px 14px;border-radius:30px 30px 13px 13px;background:linear-gradient(115deg,#f7f8fa 0%,#dce2e9 18%,#b7c1ce 52%,#eef1f5 78%,#a7b2c1 100%);border-color:#8794a5;box-shadow:inset 0 2px 4px #fff,inset 0 -7px 14px #66758a66}
+.ds-base{padding:17px 18px 20px;border-radius:12px 12px 34px 34px;background:linear-gradient(115deg,#f5f7f9 0%,#d5dce5 20%,#b4bfce 54%,#eef1f5 80%,#a5b1c0 100%);border-color:#8794a5;box-shadow:inset 0 2px 5px #fff,inset 0 -8px 18px #65748a66}
+.screen-bezel,.lower-bezel{width:52%;max-width:300px;padding:7px;border-radius:13px;background:linear-gradient(145deg,#596577,#171e29 70%);box-shadow:inset 0 1px 3px #fff7,0 3px 8px #1119}
+.screen-glass{border-radius:3px;box-shadow:inset 0 0 0 1px #000}
+.lid-caption{font-size:10px;letter-spacing:.18em;color:#536176}
+.ds-hinge{height:16px;width:98%;border-radius:0 0 7px 7px;background:linear-gradient(#758399,#e9edf2 40%,#8d9aad);border-color:#7c899b}
+.hardware-controls{padding:12px 0 38px;position:relative;max-width:430px;margin:0 auto}
+.control-deck{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(16px,7vw,54px);max-width:360px;margin:0 auto}
+.dpad{width:100px;height:100px;position:relative;margin:auto;transform:none}
+.dpad button{position:absolute!important;width:34px!important;height:34px!important;min-width:0!important;min-height:0!important;padding:0!important;border:1px solid #18212d!important;border-radius:5px!important;background:linear-gradient(145deg,#526176,#202a39)!important;color:#fff!important;box-shadow:0 3px 0 #536278!important;font-size:14px!important;line-height:1!important;touch-action:none}
+.dpad .up{top:0!important;left:33px!important}.dpad .down{bottom:0!important;left:33px!important}.dpad .left{left:0!important;top:33px!important}.dpad .right{right:0!important;top:33px!important}
+.dpad-center{position:absolute;left:33px;top:33px;width:34px;height:34px;border-radius:4px;background:linear-gradient(145deg,#39475a,#202a37);pointer-events:none}
+.abxy{width:108px;height:108px;position:relative;margin:auto;transform:none}
+.abxy button{position:absolute!important;width:37px!important;height:37px!important;min-width:0!important;min-height:0!important;padding:0!important;border:1px solid #263242!important;border-radius:50%!important;background:linear-gradient(145deg,#596a80,#2c394d)!important;color:white!important;font-weight:900!important;box-shadow:0 3px 0 #65758c!important;touch-action:none}
+.abxy .x{top:0!important;left:35px!important}.abxy .b{bottom:0!important;left:35px!important}.abxy .y{left:0!important;top:35px!important}.abxy .a{right:0!important;top:35px!important}
+.system-buttons{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);display:flex;flex-direction:row;gap:12px;align-items:center}
+.system-buttons button{width:54px!important;height:17px!important;min-height:0!important;padding:0 5px!important;border:1px solid #7d899a!important;border-radius:12px!important;background:linear-gradient(#f5f7f9,#aeb9c8)!important;color:#465267!important;font-size:7px!important;font-weight:900!important;letter-spacing:.05em}
+.shoulder-row{top:-17px;left:8px;right:8px}
+.shoulder-row button{width:56px!important;height:17px!important;min-height:0!important;padding:0!important;border-radius:8px 8px 0 0!important}
+.speaker-grille{position:absolute;top:48px;left:12px;display:flex;flex-direction:column;gap:5px}
+.speaker-grille i{width:3px;height:17px;border-radius:4px;background:#748299}
+.speaker-grille i:nth-child(n+4){display:none}
+.speaker-grille:after{content:"";position:absolute;left:calc(100% + 250px);top:0;width:3px;height:17px;border-radius:4px;background:#748299;box-shadow:0 5px #748299,0 10px #748299}
+.cartridge-row{border-top:1px solid #77869a66;padding-top:12px}
+.cart-shell{border-radius:4px;background:linear-gradient(#aeb9c8,#77869a);box-shadow:inset 0 1px 2px #fff}
+.hardware-button{min-height:30px!important;border-radius:7px!important;background:linear-gradient(#f7f8fa,#b5c0ce)!important;color:#39475c!important;box-shadow:0 2px 0 #8290a2!important}
+.utility-row{gap:7px}
+.utility-row button{min-height:26px!important}
+@media(max-width:600px){
+ .ds-stage.stage{padding:10px 5px 6px}
+ .ds-device{width:100%;max-width:430px}
+ .ds-lid{padding:12px 9px 10px;border-radius:23px 23px 10px 10px}
+ .ds-base{padding:12px 9px 15px;border-radius:10px 10px 27px 27px}
+ .screen-bezel,.lower-bezel{width:52%;padding:5px}
+ .control-deck{max-width:300px;gap:clamp(12px,6vw,28px)}
+ .dpad{width:88px;height:88px;transform:scale(.92)}
+ .dpad .up{left:27px!important}.dpad .down{left:27px!important}.dpad .left{top:27px!important}.dpad .right{top:27px!important}.dpad-center{left:27px;top:27px}
+ .abxy{width:96px;height:96px;transform:scale(.92)}
+ .abxy .x{left:29px!important}.abxy .b{left:29px!important}.abxy .y{top:29px!important}.abxy .a{top:29px!important}
+ .speaker-grille{left:5px;top:43px}
+ .speaker-grille:after{left:calc(100% + 205px)}
+ .cartridge-row{gap:5px}
+ .hardware-button{padding:7px 6px!important;font-size:7px!important}
+ .console-footer{font-size:7px}
+}
+
 </style></head><body>
 <header class="topbar tech-topbar">
       <div class="brand">
