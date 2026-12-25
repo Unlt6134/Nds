@@ -2794,7 +2794,7 @@ $("powerToggle")?.addEventListener("click", () => {
     pauseBtn.click();
   }
 });
-const homeClock = $("homeClock") || $("clock");
+const homeClock = $("clock");
 const homeDate = $("homeDate");
 const calendarGrid = $("calendarGrid");
 const updateHomeClock = () => {
