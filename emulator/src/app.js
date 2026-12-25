@@ -1442,8 +1442,10 @@ const mediaBridge = new BrowserMediaBridge();
 const wifiBridge = new WifiBridge();
 
 function setStatus(text) {
-  statusText.textContent = text;
-  if (sessionValue) sessionValue.textContent = text;
+  const translations = {"Initializing":"Запуск эмулятора…","Ready":"Готово","Loading ROM":"Загрузка игры…","Starting menu":"Запуск меню…","Paused":"Пауза","Running":"Игра запущена","Audio enabled":"Звук включён","Audio disabled":"Звук выключен"};
+  const shown = translations[text] || text;
+  statusText.textContent = shown;
+  if (sessionValue) sessionValue.textContent = shown;
 }
 
 function storageGet(key, fallback) {
