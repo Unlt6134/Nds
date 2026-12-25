@@ -2761,7 +2761,9 @@ function tick(now) {
 romInput.addEventListener("change", () => {
   selectedCartridgeFile = romInput.files?.[0] || null;
   const cartName = $("cartName"), cartShell = $("cartShell"), playButton = $("playGameBtn");
-  if (cartName) cartName.textContent = selectedCartridgeFile ? selectedCartridgeFile.name.slice(0, 22) : "КАРТРИДЖ";
+  if (cartName) cartName.textContent = selectedCartridgeFile ? selectedCartridgeFile.name.slice(0, 32) : "КАРТРИДЖ НЕ ВСТАВЛЕН";
+  const cardStatus = $("cardStatus");
+  if (cardStatus) cardStatus.textContent = selectedCartridgeFile ? "КАРТА ВСТАВЛЕНА" : "Нет карты";
   if (cartShell) cartShell.classList.toggle("cartridge-inserted", Boolean(selectedCartridgeFile));
   if (playButton) playButton.disabled = !selectedCartridgeFile;
   if (selectedCartridgeFile) setStatus("Картридж вставлен · готов к запуску");
@@ -2772,7 +2774,10 @@ $("playGameBtn")?.addEventListener("click", () => selectedCartridgeFile ? loadRo
 $("homeSettings")?.addEventListener("click", () => advancedToggleBtn.click());
 $("homePicto")?.addEventListener("click", () => setStatus("PictoChat доступен после загрузки совместимого приложения"));
 $("homeDownload")?.addEventListener("click", () => setStatus("Download Play · выбери картридж с поддержкой этой функции"));
-$("openLidBtn")?.addEventListener("click", () => $("dsDevice")?.classList.remove("closed"));
+$("openLidBtn")?.addEventListener("click", () => {
+  if (document.body.classList.contains("power-off")) $("powerToggle")?.click();
+});
+
 
 let pausedBeforePowerOff = false;
 $("powerToggle")?.addEventListener("click", () => {
@@ -2795,7 +2800,10 @@ const updateHomeClock = () => {
 updateHomeClock();
 setInterval(updateHomeClock,15000);
 
-$("closeLidBtn")?.addEventListener("click", () => $("dsDevice")?.classList.toggle("closed"));
+$("closeLidBtn")?.addEventListener("click", () => {
+  if (!document.body.classList.contains("power-off")) $("powerToggle")?.click();
+});
+
 $("fullscreenMirror")?.addEventListener("click", () => fullscreenBtn.click());
 $("settingsMirror")?.addEventListener("click", () => advancedToggleBtn.click());
 document.querySelectorAll("[data-click-target]").forEach((button) => button.addEventListener("click", () => $(button.dataset.clickTarget)?.click()));
