@@ -149,12 +149,12 @@ let lastCameraPollTime = 0;
 const controls = [
   { bit: 0, label: "A", code: "KeyX" },
   { bit: 1, label: "B", code: "KeyZ" },
-  { bit: 2, label: "Select", code: "Backspace" },
-  { bit: 3, label: "Start", code: "Enter" },
-  { bit: 4, label: "Right", code: "ArrowRight" },
-  { bit: 5, label: "Left", code: "ArrowLeft" },
-  { bit: 6, label: "Up", code: "ArrowUp" },
-  { bit: 7, label: "Down", code: "ArrowDown" },
+  { bit: 2, label: "Выбор", code: "Backspace" },
+  { bit: 3, label: "Старт", code: "Enter" },
+  { bit: 4, label: "Вправо", code: "ArrowRight" },
+  { bit: 5, label: "Влево", code: "ArrowLeft" },
+  { bit: 6, label: "Вверх", code: "ArrowUp" },
+  { bit: 7, label: "Вниз", code: "ArrowDown" },
   { bit: 8, label: "R", code: "KeyW" },
   { bit: 9, label: "L", code: "KeyQ" },
   { bit: 10, label: "X", code: "KeyS" },
@@ -2761,7 +2761,7 @@ function tick(now) {
 romInput.addEventListener("change", () => {
   selectedCartridgeFile = romInput.files?.[0] || null;
   const cartName = $("cartName"), cartShell = $("cartShell"), playButton = $("playGameBtn");
-  if (cartName) cartName.textContent = selectedCartridgeFile ? selectedCartridgeFile.name.slice(0, 22) : "GAME CARD";
+  if (cartName) cartName.textContent = selectedCartridgeFile ? selectedCartridgeFile.name.slice(0, 22) : "КАРТРИДЖ";
   if (cartShell) cartShell.classList.toggle("cartridge-inserted", Boolean(selectedCartridgeFile));
   if (playButton) playButton.disabled = !selectedCartridgeFile;
   if (selectedCartridgeFile) setStatus("Картридж вставлен · готов к запуску");
@@ -2773,6 +2773,28 @@ $("homeSettings")?.addEventListener("click", () => advancedToggleBtn.click());
 $("homePicto")?.addEventListener("click", () => setStatus("PictoChat доступен после загрузки совместимого приложения"));
 $("homeDownload")?.addEventListener("click", () => setStatus("Download Play · выбери картридж с поддержкой этой функции"));
 $("openLidBtn")?.addEventListener("click", () => $("dsDevice")?.classList.remove("closed"));
+
+let pausedBeforePowerOff = false;
+$("powerToggle")?.addEventListener("click", () => {
+  const off = document.body.classList.toggle("power-off");
+  $("powerLed")?.classList.toggle("off", off);
+  if (off) {
+    pausedBeforePowerOff = paused;
+    if (romLoaded && !paused && !pauseBtn.disabled) pauseBtn.click();
+  } else if (romLoaded && !pausedBeforePowerOff && paused && !pauseBtn.disabled) {
+    pauseBtn.click();
+  }
+});
+const homeClock = $("homeClock");
+const homeDate = $("homeDate");
+const updateHomeClock = () => {
+  const now = new Date();
+  if (homeClock) homeClock.textContent = now.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
+  if (homeDate) homeDate.textContent = now.toLocaleDateString("ru-RU",{day:"numeric",month:"long"});
+};
+updateHomeClock();
+setInterval(updateHomeClock,15000);
+
 $("closeLidBtn")?.addEventListener("click", () => $("dsDevice")?.classList.toggle("closed"));
 $("fullscreenMirror")?.addEventListener("click", () => fullscreenBtn.click());
 $("settingsMirror")?.addEventListener("click", () => advancedToggleBtn.click());
