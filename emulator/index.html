@@ -150,7 +150,7 @@ body.power-off .screen-glass canvas,body.power-off .system-overlay{opacity:0!imp
   position:relative!important;
   width:min(100%,560px)!important;
   max-width:560px!important;
-  aspect-ratio:675 / 660!important;
+  aspect-ratio:880 / 855!important;
   height:auto!important;
   min-height:0!important;
   margin:2px auto 0!important;
@@ -171,20 +171,20 @@ body.power-off .screen-glass canvas,body.power-off .system-overlay{opacity:0!imp
   background-color:#202630!important;
   background-image:url("https://upload.wikimedia.org/wikipedia/commons/5/51/NDSLB_Open.jpg")!important;
   background-repeat:no-repeat!important;
-  background-size:142.22% 193.94%!important;
-  background-position:12.3% 22.8%!important;
+  background-size:109.09% 149.71%!important;
+  background-position:50% 43.5%!important;
   clip-path:polygon(
-    6.2% 2.8%, 90.5% .6%, 95.4% 2.5%, 98.1% 7.2%,
-    98.8% 43.2%, 96.2% 46.0%, 98.9% 49.2%, 99.1% 92.4%,
-    96.2% 97.8%, 89.2% 99.4%, 11.1% 99.1%, 5.2% 96.7%,
-    2.1% 91.2%, 1.2% 51.2%, 4.1% 47.1%, 2.0% 43.2%,
-    1.0% 12.2%, 2.8% 6.0%
+    6% 3%, 92% 2%, 97% 4%, 98% 9%,
+    98% 42%, 95% 46%, 98% 50%, 98% 93%,
+    95% 98%, 90% 100%, 11% 100%, 5% 97%,
+    2% 93%, 2% 51%, 6% 47%, 2% 43%,
+    1% 10%, 3% 5%
   )!important;
 }
 #dsStage #topScreenCanvas{
   position:absolute!important;z-index:3!important;
-  left:28.6%!important;top:8.6%!important;
-  width:41.0%!important;height:30.3%!important;
+  left:28.8%!important;top:8.3%!important;
+  width:40.0%!important;height:30.0%!important;
   display:block!important;margin:0!important;padding:0!important;
   border:0!important;border-radius:0!important;
   background:#080d16!important;object-fit:fill!important;
@@ -192,8 +192,8 @@ body.power-off .screen-glass canvas,body.power-off .system-overlay{opacity:0!imp
 }
 #dsStage #bottomScreenCanvas{
   position:absolute!important;z-index:3!important;
-  left:27.5%!important;top:54.3%!important;
-  width:44.6%!important;height:35.0%!important;
+  left:27.7%!important;top:53.3%!important;
+  width:43.7%!important;height:35.7%!important;
   display:block!important;margin:0!important;padding:0!important;
   border:0!important;border-radius:0!important;
   background:#0b1118!important;object-fit:fill!important;
@@ -295,7 +295,7 @@ body.power-off .screen-glass canvas,body.power-off .system-overlay{opacity:0!imp
 #dsStage .shoulder-row button:last-child{right:2%!important}
 #dsStage .control-deck{position:absolute!important;inset:0!important;display:block!important;max-width:none!important;margin:0!important;pointer-events:none!important}
 #dsStage .dpad{
-  position:absolute!important;left:5.1%!important;top:58.3%!important;
+  position:absolute!important;left:5.2%!important;top:55.0%!important;
   width:19%!important;height:19%!important;margin:0!important;
   display:block!important;pointer-events:none!important;
 }
@@ -305,7 +305,7 @@ body.power-off .screen-glass canvas,body.power-off .system-overlay{opacity:0!imp
 #dsStage .dpad .left{left:0!important;top:32%!important}
 #dsStage .dpad .right{right:0!important;top:32%!important}
 #dsStage .system-buttons{
-  position:absolute!important;left:77.2%!important;top:77.4%!important;
+  position:absolute!important;left:77.0%!important;top:79.0%!important
   bottom:auto!important;transform:none!important;
   display:flex!important;flex-direction:column!important;
   align-items:center!important;gap:12%!important;width:8%!important;height:11%!important;
@@ -313,7 +313,7 @@ body.power-off .screen-glass canvas,body.power-off .system-overlay{opacity:0!imp
 }
 #dsStage .system-buttons button{position:relative!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;width:100%!important;height:42%!important;border-radius:50%!important}
 #dsStage .abxy{
-  position:absolute!important;left:76.2%!important;top:54.8%!important;
+  position:absolute!important;left:75.5%!important;top:54.0%!important;
   width:17.2%!important;height:18.3%!important;margin:0!important;
   display:block!important;pointer-events:none!important;
 }
@@ -442,6 +442,40 @@ body.power-off .screen-glass canvas,body.power-off .system-overlay{opacity:0!imp
   #dsStage .tool-button{padding:4px 8px!important}
 }
 
+
+.ds-workspace>.side-panel{
+  width:min(100%,560px)!important;
+  margin:10px auto 22px!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+}
+.ds-workspace>.side-panel .play-panel{
+  display:flex!important;
+  align-items:center!important;
+  gap:9px!important;
+  padding:10px 12px!important;
+  border:1px solid #3b4c62!important;
+  border-radius:12px!important;
+  background:#172333!important;
+}
+.ds-workspace>.side-panel .play-panel>div{flex:1;min-width:0}
+.ds-workspace>.side-panel .advanced-content{
+  max-height:65vh!important;overflow:auto!important;margin-top:8px!important;
+  padding:11px!important;border:1px solid #3b4c62!important;border-radius:12px!important;
+  background:#172333!important;
+}
+.ds-workspace>.side-panel .advanced-section{border-bottom:1px solid #36475c!important;padding:10px 0!important}
+.ds-workspace>.side-panel .panel-heading{font-size:11px!important;color:#e7eef6!important}
+.ds-workspace>.side-panel .play-panel button{
+  min-height:31px!important;border:1px solid #4b607a!important;border-radius:8px!important;
+  background:#24364b!important;color:#eaf1f8!important;font-size:9px!important;padding:6px 9px!important;
+}
+@media(max-width:600px){
+  .ds-workspace>.side-panel{padding:0 3px!important}
+  .ds-workspace>.side-panel .play-panel{flex-wrap:wrap!important}
+  .ds-workspace>.side-panel .play-panel>div{flex-basis:100%!important}
+}
 </style></head><body>
 <header class="topbar tech-topbar">
       <div class="brand">
