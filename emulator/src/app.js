@@ -113,7 +113,12 @@ const cameraHeight = 480;
 const cameraYuvWords = cameraWidth * cameraHeight / 2;
 const wifiHeaderBytes = 16;
 
-let canvas = $("screenCanvas");\nconst topScreenCanvas = $("topScreenCanvas");\nconst bottomScreenCanvas = $("bottomScreenCanvas");\nconst topScreenContext = topScreenCanvas?.getContext("2d");\nconst bottomScreenContext = bottomScreenCanvas?.getContext("2d");\nlet selectedCartridgeFile = null;
+let canvas = $("screenCanvas");
+const topScreenCanvas = $("topScreenCanvas");
+const bottomScreenCanvas = $("bottomScreenCanvas");
+const topScreenContext = topScreenCanvas?.getContext("2d");
+const bottomScreenContext = bottomScreenCanvas?.getContext("2d");
+let selectedCartridgeFile = null;
 let videoRenderer = null;
 let Module = null;
 let instance = 0;
@@ -1442,8 +1447,13 @@ const mediaBridge = new BrowserMediaBridge();
 const wifiBridge = new WifiBridge();
 
 function setStatus(text) {
-  statusText.textContent = text;
-  if (sessionValue) sessionValue.textContent = text;
+  const translations = {"Initializing":"Подготовка консоли…","Ready":"Консоль готова","Loading ROM":"Загрузка картриджа…","Starting menu":"Запуск меню…","Paused":"Пауза","Audio enabled":"Звук включён","Audio disabled":"Звук выключен"};
+  const shown = translations[text] || text;
+  statusText.textContent = shown;
+  if (sessionValue) sessionValue.textContent = shown;
+  document.body.classList.toggle("game-running", Boolean(romLoaded));
+  const hardwareStatus = $("hardwareStatus");
+  if (hardwareStatus) hardwareStatus.textContent = shown.toUpperCase();
 }
 
 function storageGet(key, fallback) {
@@ -2470,7 +2480,8 @@ async function loadRomBytes(romBytes, romName = "game.nds") {
   resetBtn.disabled = false;
   pauseBtn.textContent = "Pause";
   saveValue.textContent = saveBytes.length ? "ok" : "new";
-  canvas.focus();
+  (bottomScreenCanvas || canvas).focus();
+  document.body.classList.add("game-running");
   setRtcFromHost();
   renderFrame();
   audio.startPreferred();
@@ -2563,6 +2574,10 @@ function renderFrame() {
   const size = Module._pilas_get_framebuffer_size(instance);
   if (!ptr || size < frameBytes) return;
   videoRenderer.draw(Module.HEAPU8, ptr);
+  if (topScreenContext && bottomScreenContext) {
+    topScreenContext.drawImage(canvas, 0, 0, screenWidth, screenHeight, 0, 0, screenWidth, screenHeight);
+    bottomScreenContext.drawImage(canvas, 0, screenHeight, screenWidth, screenHeight, 0, 0, screenWidth, screenHeight);
+  }
 }
 
 function combinedMask() {
@@ -2610,21 +2625,13 @@ function pollGamepad() {
 
 function setTouchFromPointer(event, active) {
   if (!Module || !instance) return;
-  if (!active) {
-    Module._pilas_set_touch(instance, 0, 0, 0);
-    return;
-  }
-
-  const rect = canvas.getBoundingClientRect();
+  if (!active) { Module._pilas_set_touch(instance, 0, 0, 0); return; }
+  const touchCanvas = bottomScreenCanvas || canvas;
+  const rect = touchCanvas.getBoundingClientRect();
   const x = Math.floor((event.clientX - rect.left) * (screenWidth / rect.width));
-  const y = Math.floor((event.clientY - rect.top) * ((screenHeight * screenCount) / rect.height));
-
-  if (x < 0 || x >= screenWidth || y < screenHeight || y >= screenHeight * screenCount) {
-    Module._pilas_set_touch(instance, 0, 0, 0);
-    return;
-  }
-
-  Module._pilas_set_touch(instance, x, y - screenHeight, 1);
+  const y = Math.floor((event.clientY - rect.top) * (screenHeight / rect.height));
+  if (x < 0 || x >= screenWidth || y < 0 || y >= screenHeight) { Module._pilas_set_touch(instance, 0, 0, 0); return; }
+  Module._pilas_set_touch(instance, x, y, 1);
 }
 
 async function flushSaves(force = false) {
@@ -2753,9 +2760,7 @@ function tick(now) {
 
 romInput.addEventListener("change", () => {
   selectedCartridgeFile = romInput.files?.[0] || null;
-  const cartName = $("cartName");
-  const cartShell = $("cartShell");
-  const playButton = $("playGameBtn");
+  const cartName = $("cartName"), cartShell = $("cartShell"), playButton = $("playGameBtn");
   if (cartName) cartName.textContent = selectedCartridgeFile ? selectedCartridgeFile.name.slice(0, 22) : "GAME CARD";
   if (cartShell) cartShell.classList.toggle("cartridge-inserted", Boolean(selectedCartridgeFile));
   if (playButton) playButton.disabled = !selectedCartridgeFile;
@@ -2763,10 +2768,7 @@ romInput.addEventListener("change", () => {
 });
 $("chooseCartridge")?.addEventListener("click", () => romInput.click());
 $("homeCartridge")?.addEventListener("click", () => romInput.click());
-$("playGameBtn")?.addEventListener("click", () => {
-  if (selectedCartridgeFile) loadRom(selectedCartridgeFile);
-  else romInput.click();
-});
+$("playGameBtn")?.addEventListener("click", () => selectedCartridgeFile ? loadRom(selectedCartridgeFile) : romInput.click());
 $("homeSettings")?.addEventListener("click", () => advancedToggleBtn.click());
 $("homePicto")?.addEventListener("click", () => setStatus("PictoChat доступен после загрузки совместимого приложения"));
 $("homeDownload")?.addEventListener("click", () => setStatus("Download Play · выбери картридж с поддержкой этой функции"));
@@ -2774,13 +2776,9 @@ $("openLidBtn")?.addEventListener("click", () => $("dsDevice")?.classList.remove
 $("closeLidBtn")?.addEventListener("click", () => $("dsDevice")?.classList.toggle("closed"));
 $("fullscreenMirror")?.addEventListener("click", () => fullscreenBtn.click());
 $("settingsMirror")?.addEventListener("click", () => advancedToggleBtn.click());
-document.querySelectorAll("[data-click-target]").forEach((button) => {
-  button.addEventListener("click", () => $(button.dataset.clickTarget)?.click());
-});
-$("clock") && setInterval(() => {
-  $("clock").textContent = new Date().toLocaleTimeString("ru-RU", {hour:"2-digit",minute:"2-digit"}) + "　▮▮▮　100%";
-}, 15000);
-
+document.querySelectorAll("[data-click-target]").forEach((button) => button.addEventListener("click", () => $(button.dataset.clickTarget)?.click()));
+const clockElement = $("clock");
+if (clockElement) { const updateClock = () => { clockElement.textContent = new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"}) + "　▮▮▮　100%"; }; updateClock(); setInterval(updateClock,15000); }
 
 ciaInput.addEventListener("change", () => {
   installCiaFile(ciaInput.files[0]);
@@ -3138,9 +3136,10 @@ window.addEventListener("keyup", (event) => {
 });
 
 function handleCanvasPointerDown(event) {
-  canvas.setPointerCapture(event.pointerId);
+  const target = bottomScreenCanvas || canvas;
+  target.setPointerCapture(event.pointerId);
   setTouchFromPointer(event, true);
-  canvas.focus();
+  target.focus();
 }
 
 function handleCanvasPointerMove(event) {
@@ -3148,20 +3147,23 @@ function handleCanvasPointerMove(event) {
 }
 
 function handleCanvasPointerUp(event) {
-  canvas.releasePointerCapture(event.pointerId);
+  const target = bottomScreenCanvas || canvas;
+  if (target.hasPointerCapture(event.pointerId)) target.releasePointerCapture(event.pointerId);
   setTouchFromPointer(event, false);
 }
 
 function handleCanvasPointerCancel(event) {
-  canvas.releasePointerCapture(event.pointerId);
+  const target = bottomScreenCanvas || canvas;
+  if (target.hasPointerCapture(event.pointerId)) target.releasePointerCapture(event.pointerId);
   setTouchFromPointer(event, false);
 }
 
 function attachCanvasEvents() {
-  canvas.addEventListener("pointerdown", handleCanvasPointerDown);
-  canvas.addEventListener("pointermove", handleCanvasPointerMove);
-  canvas.addEventListener("pointerup", handleCanvasPointerUp);
-  canvas.addEventListener("pointercancel", handleCanvasPointerCancel);
+  const target = bottomScreenCanvas || canvas;
+  target.addEventListener("pointerdown", handleCanvasPointerDown);
+  target.addEventListener("pointermove", handleCanvasPointerMove);
+  target.addEventListener("pointerup", handleCanvasPointerUp);
+  target.addEventListener("pointercancel", handleCanvasPointerCancel);
 }
 
 document.querySelectorAll(".touch-controls button[data-bit]").forEach((button) => {

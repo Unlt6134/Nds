@@ -1,95 +1,7 @@
-<!doctype html>
-<html lang="ru"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#161c26"><title>Pocket DS — Nintendo DS в браузере</title>
-<link rel="stylesheet" href="./src/styles.css">
-<style>
-
-:root{color-scheme:dark;--shell-light:#dbe1e9;--shell-mid:#a5b1c2;--shell-edge:#67758b;--screen:#080b10;--case-shadow:#202b3a}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% 0,#344154 0,#1b2432 50%,#0d121b 100%);color:#eff3f8;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-button{font:inherit;cursor:pointer}
-.tech-topbar{display:none!important}
-.workspace.ds-workspace{display:block;min-height:0}
-.ds-stage.stage{min-height:0;padding:24px 12px 10px;background:transparent;display:flex;flex-direction:column;align-items:center;overflow:visible}
-.ds-device{width:min(570px,100%);position:relative;filter:drop-shadow(0 26px 26px #0007)}
-.ds-lid{position:relative;z-index:2;width:100%;padding:18px 22px 15px;border:2px solid #718097;border-bottom:5px solid #77869b;border-radius:26px 26px 12px 12px;background:linear-gradient(145deg,#edf1f6 0%,#c2ccd9 26%,#9caabd 70%,#8492a8 100%);box-shadow:inset 0 2px 3px #fff, inset 0 -7px 12px #64738a88;transform-origin:bottom center;transition:transform .65s cubic-bezier(.2,.8,.2,1)}
-.camera-row{height:16px;display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:9px}
-.camera{width:7px;height:7px;border-radius:50%;background:#293443;border:1px solid #536176;box-shadow:0 0 0 2px #a5b0c1}
-.camera.led{width:5px;height:5px;background:#769b8e;box-shadow:0 0 4px #83d6b0}
-.screen-bezel{width:min(420px,100%);margin:0 auto;padding:8px;border:2px solid #586578;border-radius:12px;background:linear-gradient(145deg,#404a59,#171d27 70%);box-shadow:inset 0 1px 2px #dce5f266,0 3px 8px #1117}
-.screen-glass{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;background:#05070a;border:2px solid #202936;border-radius:3px;box-shadow:inset 0 0 16px #000}
-.screen-glass canvas{display:block;width:100%;height:100%;object-fit:fill;image-rendering:pixelated;touch-action:none}
-.lid-caption{text-align:center;margin-top:10px;color:#4e5b70;font-size:9px;letter-spacing:.24em;font-weight:900}
-.system-overlay{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;padding:10px;color:#e9f4f6;transition:opacity .2s,visibility .2s;font-family:Arial,sans-serif}
-.top-overlay{background:linear-gradient(145deg,#253a50,#132235 60%,#0e1928);align-items:center;justify-content:center}
-.top-status{position:absolute;left:10px;right:10px;top:8px;display:flex;justify-content:space-between;font-size:8px;letter-spacing:.1em;color:#d7e5ed}
-.startup-logo{font-family:Georgia,serif;font-size:clamp(23px,5vw,36px);font-style:italic;letter-spacing:-.05em;text-shadow:0 2px 6px #0008}
-.startup-sub{font-size:8px;letter-spacing:.28em;color:#9eb4c9;margin-top:9px}
-.ds-hinge{height:19px;width:94%;margin:-2px auto 0;position:relative;z-index:1;border:1px solid #65748b;border-radius:0 0 8px 8px;background:linear-gradient(#65738a,#e0e5ec 42%,#9ba8ba);display:flex;justify-content:space-around;align-items:center;padding:0 24px}
-.ds-hinge span{height:5px;width:30px;border-radius:5px;background:#68768c;box-shadow:inset 0 1px 2px #293444}
-.ds-base{position:relative;z-index:1;width:100%;padding:19px 22px 17px;border:2px solid #718097;border-top:0;border-radius:10px 10px 30px 30px;background:linear-gradient(150deg,#edf1f6 0%,#c4cdda 27%,#9daabd 75%,#8593a9 100%);box-shadow:inset 0 2px 4px #fff,inset 0 -8px 15px #53627a77}
-.lower-bezel{width:min(420px,100%);padding:7px;border-radius:10px}
-.bottom-overlay{background:linear-gradient(145deg,#e1edf0,#c7dce0 50%,#9ebec5);color:#263b4a;padding:8px}
-.home-date{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 5px 8px;border-bottom:1px solid #718f9a66}
-.home-date span{font-size:8px;letter-spacing:.1em}.home-date strong{font-size:17px;font-weight:400}.home-date small{font-size:8px}
-.home-grid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:10px 5px}
-.home-tile{min-width:0;border:1px solid #8daeb6;border-radius:9px;background:linear-gradient(#f4f9fa,#c4dce0);color:#304b5a;display:flex;align-items:center;gap:9px;text-align:left;padding:7px 10px;box-shadow:0 2px 4px #455e6a22}
-.home-tile b{width:30px;height:30px;flex:0 0 30px;border-radius:8px;background:linear-gradient(145deg,#5b9eb1,#2c687f);display:grid;place-items:center;color:#fff;font-size:17px}
-.home-tile span{font-size:10px;font-weight:700}
-.home-tile.game-tile b{background:linear-gradient(145deg,#e9b86b,#c17d3d)}
-.home-footer{display:flex;justify-content:space-between;font-size:8px;color:#54727c;padding:0 5px 2px}
-.game-running .system-overlay{opacity:0;visibility:hidden;pointer-events:none}
-.hardware-controls{position:relative;padding:13px 4px 6px}
-.shoulder-row{position:absolute;left:0;right:0;top:-20px;display:flex;justify-content:space-between;pointer-events:none}
-.shoulder-row button{pointer-events:auto;width:52px;height:19px;border:1px solid #67768c;border-bottom:0;border-radius:8px 8px 0 0;background:linear-gradient(#7e8da3,#cbd3df);color:#3a4659;font-size:9px;font-weight:900}
-.control-deck{display:grid;grid-template-columns:1fr .75fr 1fr;align-items:center;gap:7px;max-width:400px;margin:0 auto}
-.dpad{width:96px;height:96px;position:relative;margin:auto}
-.dpad button{position:absolute;width:34px;height:34px;border:1px solid #111923;border-radius:5px;background:linear-gradient(145deg,#4c596b,#202a39);color:#f3f5f8;box-shadow:0 3px 0 #59677a;font-size:14px;touch-action:none;padding:0}
-.dpad .up{top:0;left:31px}.dpad .down{bottom:0;left:31px}.dpad .left{left:0;top:31px}.dpad .right{right:0;top:31px}
-.dpad-center{position:absolute;left:31px;top:31px;width:34px;height:34px;border-radius:4px;background:linear-gradient(145deg,#39475a,#202a37);pointer-events:none}
-.system-buttons{display:flex;flex-direction:column;gap:9px;align-items:center}
-.system-buttons button{width:58px;height:22px;border:1px solid #738198;border-radius:12px;background:linear-gradient(#e9edf3,#aebaca);color:#455166;font-size:8px;font-weight:900;letter-spacing:.08em;box-shadow:0 2px 0 #6e7c91}
-.abxy{width:100px;height:100px;position:relative;margin:auto}
-.abxy button{position:absolute;width:38px;height:38px;border:1px solid #263242;border-radius:50%;background:linear-gradient(145deg,#59697e,#2c394d);color:white;font-weight:900;box-shadow:0 3px 0 #677890;touch-action:none}
-.abxy .x{top:0;left:31px}.abxy .b{bottom:0;left:31px}.abxy .y{left:0;top:31px}.abxy .a{right:0;top:31px}
-.speaker-grille{display:flex;justify-content:center;gap:5px;margin:9px auto 2px}
-.speaker-grille i{height:3px;width:22px;background:#7d8ba0;border-radius:4px}
-.cartridge-row{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;padding:9px 0 2px;border-top:1px solid #77869a66}
-.cart-shell{width:54px;height:34px;border:1px solid #5b6b82;border-radius:3px;background:#8493a8;display:grid;place-items:center;box-shadow:inset 0 2px 4px #26344955}
-.cart-card{height:18px;width:39px;border-radius:3px;background:linear-gradient(145deg,#355977,#203a51);border:1px solid #b2c4d3;display:flex;align-items:center;justify-content:center;gap:4px;color:#fff;overflow:hidden}
-.cart-card b{font-size:8px}.cart-card span{font-size:5px;max-width:27px;overflow:hidden;white-space:nowrap}
-.cartridge-inserted .cart-card{background:linear-gradient(145deg,#8a6c38,#5f4724)}
-.hardware-button{border:1px solid #74839a;border-radius:8px;padding:8px 10px;background:linear-gradient(#f1f4f7,#b4c0d0);color:#334156;font-size:9px;font-weight:900;letter-spacing:.04em;box-shadow:0 2px 0 #77869b}
-.hardware-button.play-button{background:linear-gradient(#c8f2e3,#8bcab5);color:#1b4539;border-color:#79b29f}
-.hardware-button:disabled{opacity:.42}
-.utility-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:10px}
-.utility-row button,.console-footer button{border:1px solid #8593a7;border-radius:20px;padding:5px 9px;background:linear-gradient(#e7ecf2,#b8c3d2);color:#445269;font-size:8px;font-weight:900;letter-spacing:.08em}
-.utility-label{font-size:8px;color:#5a6679;font-weight:900}
-.status-light{width:6px;height:6px;border-radius:50%;background:#70bd9c;box-shadow:0 0 6px #70bd9c}
-.console-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;width:min(570px,100%);margin:12px auto;color:#aab8ca;font-size:8px;letter-spacing:.1em}
-.source-canvas{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;left:-200vw!important;top:0!important;pointer-events:none!important}
-.fullscreen-exit{display:none}
-.side-panel{width:min(570px,100%);margin:10px auto 24px;padding:0;border:0;background:transparent}
-.play-panel{display:flex;align-items:center;gap:9px;padding:11px 13px;border:1px solid #43536b;border-radius:13px;background:#1a2534}
-.play-panel>div{flex:1;min-width:0}.play-panel span{display:block;color:#9faec0;font-size:9px;letter-spacing:.12em}.play-panel strong{font-size:12px;color:#eaf1f7}
-.play-panel button{border:1px solid #51637c;border-radius:8px;padding:8px 10px;background:#28374b;color:#edf3f8;font-size:10px}
-.advanced-content{margin-top:9px;padding:13px;border:1px solid #43536b;border-radius:13px;background:#172130;max-height:70vh;overflow:auto}
-.advanced-section{border-bottom:1px solid #38485d;padding:11px 0}.advanced-section:last-child{border:0}.panel-heading{font-size:12px;font-weight:800;color:#e9f0f7;margin-bottom:9px}
-.settings-grid,.system-files,.storage-grid,.manifest-row,.savestate-grid{gap:9px}
-.advanced-content label{font-size:11px;color:#c3cede}.advanced-content input,.advanced-content select{max-width:100%;background:#101a27;color:#edf3f8;border:1px solid #40516a;border-radius:7px;padding:7px}
-.advanced-content button,.advanced-content .file-button{font-size:10px;min-height:32px}
-.virtual-controls{display:none!important}
-button.active{filter:brightness(1.3);transform:translateY(1px)}
-body.power-off .screen-glass{background:#05070a}body.power-off .screen-glass canvas,body.power-off .system-overlay{opacity:0}
-.ds-device.closed .ds-lid{transform:rotateX(-92deg);z-index:4}
-.ds-device.closed .ds-base{filter:brightness(.85)}
-@media(max-width:600px){.ds-stage.stage{padding:12px 7px 7px}.ds-device{width:min(520px,100%)}.ds-lid{padding:12px 12px 11px;border-radius:20px 20px 9px 9px}.screen-bezel{padding:5px;border-radius:8px}.ds-base{padding:14px 10px 13px;border-radius:8px 8px 23px 23px}.control-deck{grid-template-columns:1fr .7fr 1fr;gap:2px}.dpad{transform:scale(.88)}.abxy{transform:scale(.88)}.cartridge-row{gap:6px}.hardware-button{padding:8px 7px;font-size:8px}.console-footer{font-size:7px}.play-panel{flex-wrap:wrap}.play-panel>div{flex-basis:100%}}
-
-</style></head>
-<body>
-
-<header class="topbar">
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#161c26"><title>Pocket DS — Nintendo DS в браузере</title><link rel="stylesheet" href="./src/styles.css"><style>:root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% 0,#344154,#1b2432 50%,#0d121b);color:#eff3f8;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button{font:inherit;cursor:pointer}.tech-topbar{display:none!important}.workspace.ds-workspace{display:block}.ds-stage.stage{min-height:0;padding:24px 12px 10px;background:transparent;display:flex;flex-direction:column;align-items:center;overflow:visible}.ds-device{width:min(570px,100%);position:relative;filter:drop-shadow(0 26px 26px #0007)}
+.ds-lid{position:relative;z-index:2;padding:18px 22px 15px;border:2px solid #718097;border-bottom:5px solid #77869b;border-radius:26px 26px 12px 12px;background:linear-gradient(145deg,#edf1f6,#c2ccd9 26%,#9caabd 70%,#8492a8);box-shadow:inset 0 2px 3px #fff,inset 0 -7px 12px #64738a88;transform-origin:bottom center;transition:transform .65s}.camera-row{height:16px;display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:9px}.camera{width:7px;height:7px;border-radius:50%;background:#293443;border:1px solid #536176;box-shadow:0 0 0 2px #a5b0c1}.camera.led{width:5px;height:5px;background:#769b8e;box-shadow:0 0 4px #83d6b0}.screen-bezel{width:min(420px,100%);margin:0 auto;padding:8px;border:2px solid #586578;border-radius:12px;background:linear-gradient(145deg,#404a59,#171d27 70%);box-shadow:inset 0 1px 2px #dce5f266,0 3px 8px #1117}.screen-glass{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;background:#05070a;border:2px solid #202936;border-radius:3px}.screen-glass canvas{display:block;width:100%;height:100%;image-rendering:pixelated;touch-action:none}.lid-caption{text-align:center;margin-top:10px;color:#4e5b70;font-size:9px;letter-spacing:.24em;font-weight:900}.system-overlay{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;padding:10px;transition:opacity .2s,visibility .2s;font-family:Arial,sans-serif}.top-overlay{background:linear-gradient(145deg,#253a50,#132235 60%,#0e1928);align-items:center;justify-content:center;color:#e9f4f6}.top-status{position:absolute;left:10px;right:10px;top:8px;display:flex;justify-content:space-between;font-size:8px;color:#d7e5ed}.startup-logo{font-family:Georgia,serif;font-size:clamp(23px,5vw,36px);font-style:italic}.startup-sub{font-size:8px;letter-spacing:.28em;color:#9eb4c9;margin-top:9px}.ds-hinge{height:19px;width:94%;margin:-2px auto 0;position:relative;z-index:1;border:1px solid #65748b;border-radius:0 0 8px 8px;background:linear-gradient(#65738a,#e0e5ec 42%,#9ba8ba);display:flex;justify-content:space-around;align-items:center;padding:0 24px}.ds-hinge i{height:5px;width:30px;border-radius:5px;background:#68768c}.ds-base{position:relative;z-index:1;padding:19px 22px 17px;border:2px solid #718097;border-top:0;border-radius:10px 10px 30px 30px;background:linear-gradient(150deg,#edf1f6,#c4cdda 27%,#9daabd 75%,#8593a9);box-shadow:inset 0 2px 4px #fff,inset 0 -8px 15px #53627a77}.lower-bezel{width:min(420px,100%);padding:7px}.bottom-overlay{background:linear-gradient(145deg,#e1edf0,#c7dce0 50%,#9ebec5);color:#263b4a;padding:8px}.home-date{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 5px 8px;border-bottom:1px solid #718f9a66}.home-date span,.home-date small{font-size:8px}.home-date strong{font-size:17px;font-weight:400}.home-grid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:10px 5px}.home-tile{min-width:0;border:1px solid #8daeb6;border-radius:9px;background:linear-gradient(#f4f9fa,#c4dce0);color:#304b5a;display:flex;align-items:center;gap:9px;padding:7px 10px}.home-tile b{width:30px;height:30px;flex:0 0 30px;border-radius:8px;background:linear-gradient(145deg,#5b9eb1,#2c687f);display:grid;place-items:center;color:#fff}.home-tile span{font-size:10px;font-weight:700}.game-tile b{background:linear-gradient(145deg,#e9b86b,#c17d3d)}.home-footer{display:flex;justify-content:space-between;font-size:8px;color:#54727c}.game-running .system-overlay{opacity:0;visibility:hidden;pointer-events:none}
+.hardware-controls{position:relative;padding:13px 4px 6px}.shoulder-row{position:absolute;left:0;right:0;top:-20px;display:flex;justify-content:space-between;pointer-events:none}.shoulder-row button{pointer-events:auto;width:52px;height:19px;border:1px solid #67768c;border-bottom:0;border-radius:8px 8px 0 0;background:linear-gradient(#7e8da3,#cbd3df);color:#3a4659;font-size:9px;font-weight:900}.control-deck{display:grid;grid-template-columns:1fr .75fr 1fr;align-items:center;gap:7px;max-width:400px;margin:auto}.dpad{width:96px;height:96px;position:relative;margin:auto}.dpad button{position:absolute;width:34px;height:34px;border:1px solid #111923;border-radius:5px;background:linear-gradient(145deg,#4c596b,#202a39);color:#f3f5f8;box-shadow:0 3px 0 #59677a;font-size:14px;touch-action:none;padding:0}.dpad .up{top:0;left:31px}.dpad .down{bottom:0;left:31px}.dpad .left{left:0;top:31px}.dpad .right{right:0;top:31px}.dpad-center{position:absolute;left:31px;top:31px;width:34px;height:34px;border-radius:4px;background:linear-gradient(145deg,#39475a,#202a37);pointer-events:none}.system-buttons{display:flex;flex-direction:column;gap:9px;align-items:center}.system-buttons button{width:58px;height:22px;border:1px solid #738198;border-radius:12px;background:linear-gradient(#e9edf3,#aebaca);color:#455166;font-size:8px;font-weight:900}.abxy{width:100px;height:100px;position:relative;margin:auto}.abxy button{position:absolute;width:38px;height:38px;border:1px solid #263242;border-radius:50%;background:linear-gradient(145deg,#59697e,#2c394d);color:white;font-weight:900;box-shadow:0 3px 0 #677890;touch-action:none}.abxy .x{top:0;left:31px}.abxy .b{bottom:0;left:31px}.abxy .y{left:0;top:31px}.abxy .a{right:0;top:31px}.speaker-grille{display:flex;justify-content:center;gap:5px;margin:9px auto 2px}.speaker-grille i{height:3px;width:22px;background:#7d8ba0;border-radius:4px}.cartridge-row{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;padding:9px 0 2px;border-top:1px solid #77869a66}.cart-shell{width:54px;height:34px;border:1px solid #5b6b82;border-radius:3px;background:#8493a8;display:grid;place-items:center}.cart-card{height:18px;width:39px;border-radius:3px;background:linear-gradient(145deg,#355977,#203a51);border:1px solid #b2c4d3;display:flex;align-items:center;justify-content:center;gap:4px;color:#fff;overflow:hidden}.cart-card b{font-size:8px}.cart-card span{font-size:5px;max-width:27px;overflow:hidden;white-space:nowrap}.cartridge-inserted .cart-card{background:linear-gradient(145deg,#8a6c38,#5f4724)}.hardware-button{border:1px solid #74839a;border-radius:8px;padding:8px 10px;background:linear-gradient(#f1f4f7,#b4c0d0);color:#334156;font-size:9px;font-weight:900;box-shadow:0 2px 0 #77869b}.play-button{background:linear-gradient(#c8f2e3,#8bcab5)!important;color:#1b4539!important}.hardware-button:disabled{opacity:.42}.utility-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:10px}.utility-row button,.console-footer button{border:1px solid #8593a7;border-radius:20px;padding:5px 9px;background:linear-gradient(#e7ecf2,#b8c3d2);color:#445269;font-size:8px;font-weight:900}.utility-label{font-size:8px;color:#5a6679}.status-light{width:6px;height:6px;border-radius:50%;background:#70bd9c;box-shadow:0 0 6px #70bd9c}.console-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;width:min(570px,100%);margin:12px auto;color:#aab8ca;font-size:8px}.source-canvas{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;left:-200vw!important;top:0!important;pointer-events:none!important}.fullscreen-exit{display:none}.side-panel{width:min(570px,100%);margin:10px auto 24px;padding:0;border:0;background:transparent}.play-panel{display:flex;align-items:center;gap:9px;padding:11px 13px;border:1px solid #43536b;border-radius:13px;background:#1a2534}.play-panel>div{flex:1}.play-panel span{display:block;color:#9faec0;font-size:9px}.play-panel strong{font-size:12px}.play-panel button{border:1px solid #51637c;border-radius:8px;padding:8px 10px;background:#28374b;color:#edf3f8;font-size:10px}.advanced-content{margin-top:9px;padding:13px;border:1px solid #43536b;border-radius:13px;background:#172130;max-height:70vh;overflow:auto}.advanced-section{border-bottom:1px solid #38485d;padding:11px 0}.panel-heading{font-size:12px;font-weight:800;margin-bottom:9px}.advanced-content label{font-size:11px;color:#c3cede}.advanced-content input,.advanced-content select{max-width:100%;background:#101a27;color:#edf3f8;border:1px solid #40516a;border-radius:7px;padding:7px}.advanced-content button,.advanced-content .file-button{font-size:10px;min-height:32px}.virtual-controls{display:none!important}.touch-controls button.active{filter:brightness(1.3);transform:translateY(1px)}.ds-device.closed .ds-lid{transform:rotateX(-92deg);z-index:4}.ds-device.closed .ds-base{filter:brightness(.85)}@media(max-width:600px){.ds-stage.stage{padding:12px 7px 7px}.ds-device{width:min(520px,100%)}.ds-lid{padding:12px 12px 11px}.screen-bezel{padding:5px}.ds-base{padding:14px 10px 13px}.control-deck{grid-template-columns:1fr .7fr 1fr;gap:2px}.dpad,.abxy{transform:scale(.88)}.cartridge-row{gap:6px}.hardware-button{padding:8px 7px;font-size:8px}.console-footer{font-size:7px}.play-panel{flex-wrap:wrap}.play-panel>div{flex-basis:100%}}</style></head><body>
+<header class="topbar tech-topbar">
       <div class="brand">
         <span class="mark">PM</span>
         <div>
@@ -112,86 +24,15 @@ body.power-off .screen-glass{background:#05070a}body.power-off .screen-glass can
         <button id="audioBtn" type="button" disabled>Звук</button>
       </div>
     </header>
-<section class="workspace ds-workspace">
-  <div class="stage ds-stage" id="dsStage">
-    <div class="ds-device" id="dsDevice">
-      <section class="ds-lid" id="dsLid">
-        <div class="camera-row"><i class="camera"></i><i class="camera led"></i><i class="camera"></i></div>
-        <div class="screen-bezel upper-bezel">
-          <div class="screen-glass">
-            <canvas id="topScreenCanvas" width="256" height="192" aria-label="Верхний экран Nintendo DS"></canvas>
-            <div class="system-overlay top-overlay">
-              <div class="top-status"><span>● POCKET DS</span><span id="clock">12:00　▮▮▮　100%</span></div>
-              <div class="startup-logo">Nintendo DS</div>
-              <div class="startup-sub">TOUCH TO START</div>
-            </div>
-          </div>
-        </div>
-        <div class="lid-caption">DUAL SCREEN · PORTABLE GAME SYSTEM</div>
-      </section>
-      <div class="ds-hinge"><span></span><span></span><span></span></div>
-      <section class="ds-base">
-        <div class="screen-bezel lower-bezel">
-          <div class="screen-glass touch-glass">
-            <canvas id="bottomScreenCanvas" width="256" height="192" tabindex="0" aria-label="Нижний сенсорный экран Nintendo DS"></canvas>
-            <div class="system-overlay bottom-overlay" id="homeOverlay">
-              <div class="home-date"><span>ПОНЕДЕЛЬНИК</span><strong>12:00</strong><small>Профиль игрока</small></div>
-              <div class="home-grid">
-                <button type="button" class="home-tile" id="homePicto"><b>✉</b><span>PictoChat</span></button>
-                <button type="button" class="home-tile" id="homeDownload"><b>⇄</b><span>Загрузка DS</span></button>
-                <button type="button" class="home-tile game-tile" id="homeCartridge"><b>▣</b><span>Картридж</span></button>
-                <button type="button" class="home-tile" id="homeSettings"><b>⚙</b><span>Настройки</span></button>
-              </div>
-              <div class="home-footer"><span>Выбери значок стилусом</span><span>◀　▶</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="hardware-controls touch-controls" aria-label="Кнопки консоли">
-          <div class="shoulder-row"><button data-bit="9" type="button">L</button><button data-bit="8" type="button">R</button></div>
-          <div class="control-deck">
-            <div class="dpad">
-              <button class="up" data-bit="6" type="button">▲</button>
-              <button class="left" data-bit="5" type="button">◀</button>
-              <button class="right" data-bit="4" type="button">▶</button>
-              <button class="down" data-bit="7" type="button">▼</button>
-              <span class="dpad-center"></span>
-            </div>
-            <div class="system-buttons"><button data-bit="2" type="button">SELECT</button><button data-bit="3" type="button">START</button></div>
-            <div class="abxy">
-              <button class="x" data-bit="10" type="button">X</button>
-              <button class="a" data-bit="0" type="button">A</button>
-              <button class="y" data-bit="11" type="button">Y</button>
-              <button class="b" data-bit="1" type="button">B</button>
-            </div>
-          </div>
-          <div class="speaker-grille"><i></i><i></i><i></i><i></i><i></i></div>
-        </div>
-        <div class="cartridge-row">
-          <div class="cart-shell" id="cartShell"><div class="cart-card"><b>DS</b><span id="cartName">GAME CARD</span></div></div>
-          <button type="button" class="hardware-button" id="chooseCartridge">ВСТАВИТЬ КАРТРИДЖ</button>
-          <button type="button" class="hardware-button play-button" id="playGameBtn" disabled>ЗАПУСТИТЬ ИГРУ ▶</button>
-          <button type="button" class="hardware-button" id="closeLidBtn">ЗАКРЫТЬ КРЫШКУ</button>
-        </div>
-        <div class="utility-row">
-          <span class="status-light" id="powerLed"></span>
-          <span class="utility-label">POWER</span>
-          <button type="button" data-click-target="audioBtn">ЗВУК</button>
-          <button type="button" data-click-target="pauseBtn">ПАУЗА</button>
-          <button type="button" data-click-target="resetBtn">СБРОС</button>
-          <button type="button" id="openLidBtn">ОТКРЫТЬ КРЫШКУ</button>
-        </div>
-      </section>
-      <canvas id="screenCanvas" class="source-canvas" width="256" height="384" tabindex="0" aria-label="Внутренний буфер эмулятора"></canvas>
-    </div>
-    <div class="console-footer">
-      <button type="button" id="fullscreenMirror">НА ВЕСЬ ЭКРАН</button>
-      <span id="hardwareStatus">КОНСОЛЬ ГОТОВА · ВСТАВЬ КАРТРИДЖ</span>
-      <button type="button" id="settingsMirror">НАСТРОЙКИ</button>
-    </div>
-    <button id="fullscreenExitBtn" class="fullscreen-exit" type="button">Выход</button>
-    <div id="virtualControls" class="touch-controls virtual-controls" hidden></div>
-  </div>
-  <aside class="side-panel">
+<section class="workspace ds-workspace"><div class="stage ds-stage" id="dsStage">
+<div class="ds-device" id="dsDevice">
+<section class="ds-lid" id="dsLid"><div class="camera-row"><i class="camera"></i><i class="camera led"></i><i class="camera"></i></div><div class="screen-bezel"><div class="screen-glass"><canvas id="topScreenCanvas" width="256" height="192" aria-label="Верхний экран Nintendo DS"></canvas><div class="system-overlay top-overlay"><div class="top-status"><span>● POCKET DS</span><span id="clock">12:00　▮▮▮　100%</span></div><div class="startup-logo">Nintendo DS</div><div class="startup-sub">TOUCH TO START</div></div></div></div><div class="lid-caption">DUAL SCREEN · PORTABLE GAME SYSTEM</div></section>
+<div class="ds-hinge"><i></i><i></i><i></i></div>
+<section class="ds-base"><div class="screen-bezel lower-bezel"><div class="screen-glass touch-glass"><canvas id="bottomScreenCanvas" width="256" height="192" tabindex="0" aria-label="Нижний сенсорный экран Nintendo DS"></canvas><div class="system-overlay bottom-overlay" id="homeOverlay"><div class="home-date"><span>ПОНЕДЕЛЬНИК</span><strong>12:00</strong><small>Профиль игрока</small></div><div class="home-grid"><button class="home-tile" id="homePicto" type="button"><b>✉</b><span>PictoChat</span></button><button class="home-tile" id="homeDownload" type="button"><b>⇄</b><span>Загрузка DS</span></button><button class="home-tile game-tile" id="homeCartridge" type="button"><b>▣</b><span>Картридж</span></button><button class="home-tile" id="homeSettings" type="button"><b>⚙</b><span>Настройки</span></button></div><div class="home-footer"><span>Выбери значок стилусом</span><span>◀　▶</span></div></div></div></div>
+<div class="hardware-controls touch-controls"><div class="shoulder-row"><button data-bit="9" type="button">L</button><button data-bit="8" type="button">R</button></div><div class="control-deck"><div class="dpad"><button class="up" data-bit="6" type="button">▲</button><button class="left" data-bit="5" type="button">◀</button><button class="right" data-bit="4" type="button">▶</button><button class="down" data-bit="7" type="button">▼</button><i class="dpad-center"></i></div><div class="system-buttons"><button data-bit="2" type="button">SELECT</button><button data-bit="3" type="button">START</button></div><div class="abxy"><button class="x" data-bit="10" type="button">X</button><button class="a" data-bit="0" type="button">A</button><button class="y" data-bit="11" type="button">Y</button><button class="b" data-bit="1" type="button">B</button></div></div><div class="speaker-grille"><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="cartridge-row"><div class="cart-shell" id="cartShell"><div class="cart-card"><b>DS</b><span id="cartName">GAME CARD</span></div></div><button class="hardware-button" id="chooseCartridge" type="button">ВСТАВИТЬ КАРТРИДЖ</button><button class="hardware-button play-button" id="playGameBtn" type="button" disabled>ЗАПУСТИТЬ ИГРУ ▶</button><button class="hardware-button" id="closeLidBtn" type="button">ЗАКРЫТЬ КРЫШКУ</button></div><div class="utility-row"><i class="status-light"></i><b class="utility-label">POWER</b><button data-click-target="audioBtn" type="button">ЗВУК</button><button data-click-target="pauseBtn" type="button">ПАУЗА</button><button data-click-target="resetBtn" type="button">СБРОС</button><button id="openLidBtn" type="button">ОТКРЫТЬ КРЫШКУ</button></div></section>
+<canvas id="screenCanvas" class="source-canvas" width="256" height="384" tabindex="0" aria-label="Внутренний буфер эмулятора"></canvas></div>
+<div class="console-footer"><button id="fullscreenMirror" type="button">НА ВЕСЬ ЭКРАН</button><span id="hardwareStatus">КОНСОЛЬ ГОТОВА · ВСТАВЬ КАРТРИДЖ</span><button id="settingsMirror" type="button">НАСТРОЙКИ</button></div><button id="fullscreenExitBtn" class="fullscreen-exit" type="button">Выход</button><div id="virtualControls" class="touch-controls virtual-controls" hidden></div></div><aside class="side-panel">
         <div class="play-panel">
           <div>
             <span>Состояние</span>
@@ -297,7 +138,7 @@ body.power-off .screen-glass{background:#05070a}body.power-off .screen-glass can
               </label>
               <label>
                 Общий ключ CIA
-                <input id="ciaCommonKeyInput" type="password" maxlength="47" placeholder="32 шестнадцатеричных символа для CIA" autocomplete="off">
+                <input id="ciaCommonKeyInput" type="password" maxlength="47" placeholder="32 символа для зашифрованного CIA" autocomplete="off">
               </label>
             </div>
             <div class="storage-grid">
@@ -455,9 +296,7 @@ body.power-off .screen-glass{background:#05070a}body.power-off .screen-glass can
             </div>
           </div>
         </div>
-      </aside>
-</section>
-<div id="stateModal" class="modal-backdrop" hidden>
+      </aside></section><div id="stateModal" class="modal-backdrop" hidden>
     <div class="state-modal" role="dialog" aria-modal="true" aria-labelledby="stateModalTitle">
       <div class="modal-head">
         <strong id="stateModalTitle">Сохранения</strong>
@@ -467,7 +306,4 @@ body.power-off .screen-glass{background:#05070a}body.power-off .screen-glass can
     </div>
   </div>
 
-
-
-<script type="module" src="./src/app.js"></script>
-</body></html>
+<script type="module" src="./src/app.js"></script></body></html>
