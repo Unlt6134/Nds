@@ -56,6 +56,83 @@ body.power-off .screen-glass canvas,body.power-off .system-overlay{opacity:0!imp
  .console-footer{font-size:7px}
 }
 
+
+/* Photo-based DS Lite shell: Wikimedia Commons photo by Evan-Amos (CC BY-SA 3.0) */
+#dsStage .ds-device{
+  position:relative!important;display:block!important;
+  width:min(100%,760px)!important;max-width:760px!important;
+  aspect-ratio:1000 / 844!important;height:auto!important;min-height:0!important;
+  margin:12px auto!important;padding:0!important;overflow:visible!important;
+  border:0!important;border-radius:0!important;
+  background:#f7f7f7 url("https://upload.wikimedia.org/wikipedia/commons/a/a0/Nintendo-DS-Lite-Black-Open.jpg") center/100% 100% no-repeat!important;
+  box-shadow:0 18px 38px #0005!important;filter:none!important;
+}
+#dsStage .ds-lid,#dsStage .ds-base,#dsStage .ds-hinge{display:contents!important}
+#dsStage .camera-row,#dsStage .lid-caption,#dsStage .cartridge-row,#dsStage .utility-row{display:none!important}
+#dsStage .screen-bezel,#dsStage .screen-glass{
+  display:contents!important;background:transparent!important;border:0!important;
+  box-shadow:none!important;padding:0!important;border-radius:0!important;
+}
+#dsStage #topScreenCanvas{
+  display:block!important;position:absolute!important;z-index:2!important;
+  left:39%!important;top:10.1%!important;width:40.2%!important;height:33.9%!important;
+  clip-path:polygon(0 0,100% 40%,82.8% 100%,0 79%)!important;
+  border:0!important;border-radius:0!important;object-fit:fill!important;
+  transform:none!important;touch-action:none!important;
+}
+#dsStage #bottomScreenCanvas{
+  display:block!important;position:absolute!important;z-index:2!important;
+  left:21.7%!important;top:48.4%!important;width:41.8%!important;height:31%!important;
+  clip-path:polygon(25.4% 0,100% 35.2%,80.4% 100%,0 62%)!important;
+  border:0!important;border-radius:0!important;object-fit:fill!important;
+  transform:none!important;touch-action:none!important;
+}
+#dsStage .top-overlay{
+  position:absolute!important;z-index:3!important;left:39%!important;top:10.1%!important;
+  width:40.2%!important;height:33.9%!important;overflow:hidden!important;
+  clip-path:polygon(0 0,100% 40%,82.8% 100%,0 79%)!important;
+  border:0!important;border-radius:0!important;
+}
+#dsStage .bottom-overlay{
+  position:absolute!important;z-index:3!important;left:21.7%!important;top:48.4%!important;
+  width:41.8%!important;height:31%!important;overflow:hidden!important;
+  clip-path:polygon(25.4% 0,100% 35.2%,80.4% 100%,0 62%)!important;
+  border:0!important;border-radius:0!important;
+}
+#dsStage .hardware-controls{
+  position:absolute!important;inset:0!important;z-index:5!important;
+  width:auto!important;height:auto!important;max-width:none!important;margin:0!important;padding:0!important;
+  pointer-events:none!important;
+}
+#dsStage .shoulder-row{position:absolute!important;left:19%!important;top:34%!important;right:19%!important;height:8%!important;display:flex!important;justify-content:space-between!important;pointer-events:none!important}
+#dsStage .shoulder-row button{pointer-events:auto!important;width:8%!important;height:100%!important;opacity:0!important}
+#dsStage .control-deck{position:absolute!important;inset:0!important;display:block!important;max-width:none!important;margin:0!important;pointer-events:none!important}
+#dsStage .dpad{position:absolute!important;left:12%!important;top:44%!important;width:17%!important;height:17%!important;margin:0!important;transform:none!important;pointer-events:none!important}
+#dsStage .dpad button{pointer-events:auto!important;opacity:0!important;width:42%!important;height:42%!important}
+#dsStage .dpad .up{left:29%!important;top:0!important}
+#dsStage .dpad .down{left:29%!important;bottom:0!important}
+#dsStage .dpad .left{left:0!important;top:29%!important}
+#dsStage .dpad .right{right:0!important;top:29%!important}
+#dsStage .dpad-center{left:29%!important;top:29%!important;width:42%!important;height:42%!important;opacity:0!important}
+#dsStage .abxy{position:absolute!important;left:62%!important;top:63%!important;width:19%!important;height:18%!important;margin:0!important;transform:none!important;pointer-events:none!important}
+#dsStage .abxy button{pointer-events:auto!important;opacity:0!important;width:39%!important;height:39%!important}
+#dsStage .abxy .x{left:50%!important;top:0!important}
+#dsStage .abxy .y{left:0!important;top:14%!important}
+#dsStage .abxy .a{right:0!important;top:35%!important}
+#dsStage .abxy .b{left:29%!important;bottom:0!important}
+#dsStage .system-buttons{position:absolute!important;left:53%!important;top:79%!important;bottom:auto!important;transform:none!important;display:flex!important;gap:3%!important;pointer-events:none!important}
+#dsStage .system-buttons button{pointer-events:auto!important;width:42px!important;height:20px!important;opacity:0!important}
+#dsStage .speaker-grille{display:none!important}
+#dsStage .source-canvas{display:none!important}
+#dsStage .console-footer{max-width:760px;margin:6px auto 0}
+#dsStage .fullscreen-exit{z-index:8}
+#dsStage .photo-credit{display:block;max-width:760px;margin:7px auto 12px;text-align:right;font-size:11px;color:#8e9aac}
+#dsStage .photo-credit a{color:inherit;text-decoration:underline}
+@media(max-width:600px){
+ #dsStage .ds-device{width:100%!important;max-width:100%!important;margin:8px auto!important}
+ #dsStage .system-buttons button{width:8vw!important;height:4vw!important}
+}
+
 </style></head><body>
 <header class="topbar tech-topbar">
       <div class="brand">
@@ -88,7 +165,7 @@ body.power-off .screen-glass canvas,body.power-off .system-overlay{opacity:0!imp
 <div class="hardware-controls touch-controls"><div class="shoulder-row"><button data-bit="9" type="button">L</button><button data-bit="8" type="button">R</button></div><div class="control-deck"><div class="dpad"><button class="up" data-bit="6" type="button">▲</button><button class="left" data-bit="5" type="button">◀</button><button class="right" data-bit="4" type="button">▶</button><button class="down" data-bit="7" type="button">▼</button><i class="dpad-center"></i></div><div class="system-buttons"><button data-bit="2" type="button">SELECT</button><button data-bit="3" type="button">START</button></div><div class="abxy"><button class="x" data-bit="10" type="button">X</button><button class="a" data-bit="0" type="button">A</button><button class="y" data-bit="11" type="button">Y</button><button class="b" data-bit="1" type="button">B</button></div></div><div class="speaker-grille"><i></i><i></i><i></i><i></i><i></i></div></div>
 <div class="cartridge-row"><div class="cart-shell" id="cartShell"><div class="cart-card"><b>DS</b><span id="cartName">КАРТРИДЖ</span></div></div><button class="hardware-button" id="chooseCartridge" type="button">ВСТАВИТЬ КАРТРИДЖ</button><button class="hardware-button play-button" id="playGameBtn" type="button" disabled>ЗАПУСТИТЬ ИГРУ ▶</button><button class="hardware-button" id="closeLidBtn" type="button">ЗАКРЫТЬ КРЫШКУ</button></div><div class="utility-row"><i class="status-light" id="powerLed"></i><b class="utility-label">ПИТАНИЕ</b><button class="power-toggle" id="powerToggle" type="button" aria-label="Питание">⏻</button><button data-click-target="audioBtn" type="button">ЗВУК</button><button data-click-target="pauseBtn" type="button">ПАУЗА</button><button data-click-target="resetBtn" type="button">СБРОС</button><button id="openLidBtn" type="button">ОТКРЫТЬ КРЫШКУ</button></div></section>
 <canvas id="screenCanvas" class="source-canvas" width="256" height="384" tabindex="0" aria-label="Внутренний буфер эмулятора"></canvas></div>
-<div class="console-footer"><button id="fullscreenMirror" type="button">НА ВЕСЬ ЭКРАН</button><span id="hardwareStatus">КОНСОЛЬ ГОТОВА · ВСТАВЬ КАРТРИДЖ</span><button id="settingsMirror" type="button">НАСТРОЙКИ</button></div><button id="fullscreenExitBtn" class="fullscreen-exit" type="button">Выход</button><div id="virtualControls" class="touch-controls virtual-controls" hidden></div></div><aside class="side-panel">
+<div class="photo-credit">Фото реальной DS Lite: Evan-Amos · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></div><div class="console-footer"><button id="fullscreenMirror" type="button">НА ВЕСЬ ЭКРАН</button><span id="hardwareStatus">КОНСОЛЬ ГОТОВА · ВСТАВЬ КАРТРИДЖ</span><button id="settingsMirror" type="button">НАСТРОЙКИ</button></div><button id="fullscreenExitBtn" class="fullscreen-exit" type="button">Выход</button><div id="virtualControls" class="touch-controls virtual-controls" hidden></div></div><aside class="side-panel">
         <div class="play-panel">
           <div>
             <span>Состояние</span>
