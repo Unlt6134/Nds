@@ -113,7 +113,7 @@ const cameraHeight = 480;
 const cameraYuvWords = cameraWidth * cameraHeight / 2;
 const wifiHeaderBytes = 16;
 
-let canvas = $("screenCanvas");
+let canvas = $("screenCanvas");\nconst topScreenCanvas = $("topScreenCanvas");\nconst bottomScreenCanvas = $("bottomScreenCanvas");\nconst topScreenContext = topScreenCanvas?.getContext("2d");\nconst bottomScreenContext = bottomScreenCanvas?.getContext("2d");\nlet selectedCartridgeFile = null;
 let videoRenderer = null;
 let Module = null;
 let instance = 0;
@@ -1442,10 +1442,8 @@ const mediaBridge = new BrowserMediaBridge();
 const wifiBridge = new WifiBridge();
 
 function setStatus(text) {
-  const translations = {"Initializing":"Запуск эмулятора…","Ready":"Готово","Loading ROM":"Загрузка игры…","Starting menu":"Запуск меню…","Paused":"Пауза","Running":"Игра запущена","Audio enabled":"Звук включён","Audio disabled":"Звук выключен"};
-  const shown = translations[text] || text;
-  statusText.textContent = shown;
-  if (sessionValue) sessionValue.textContent = shown;
+  statusText.textContent = text;
+  if (sessionValue) sessionValue.textContent = text;
 }
 
 function storageGet(key, fallback) {
@@ -2753,18 +2751,35 @@ function tick(now) {
   requestAnimationFrame(tick);
 }
 
-romInput.addEventListener("change", () => loadRom(romInput.files[0]));
-window.addEventListener("message", async (event) => {
-  if (event.origin !== location.origin || !event.data) return;
-  if (event.data.type === "POCKET_DS_LOAD_ROM" && event.data.bytes) {
-    try { await loadRom(new File([event.data.bytes], event.data.name || "game.nds", {type:"application/octet-stream"})); }
-    catch (error) { setStatus("Ошибка загрузки игры: " + (error?.message || error)); }
-  }
-  if (event.data.type === "POCKET_DS_KEY" && event.data.key) {
-    const key=String(event.data.key), code=key.length===1?key.toUpperCase().charCodeAt(0):({ArrowUp:38,ArrowDown:40,ArrowLeft:37,ArrowRight:39,Enter:13,Shift:16}[key]||0);
-    window.dispatchEvent(new KeyboardEvent(event.data.action==="up"?"keyup":"keydown",{key,code:key.length===1?"Key"+key.toUpperCase():key,keyCode:code,which:code,bubbles:true}));
-  }
+romInput.addEventListener("change", () => {
+  selectedCartridgeFile = romInput.files?.[0] || null;
+  const cartName = $("cartName");
+  const cartShell = $("cartShell");
+  const playButton = $("playGameBtn");
+  if (cartName) cartName.textContent = selectedCartridgeFile ? selectedCartridgeFile.name.slice(0, 22) : "GAME CARD";
+  if (cartShell) cartShell.classList.toggle("cartridge-inserted", Boolean(selectedCartridgeFile));
+  if (playButton) playButton.disabled = !selectedCartridgeFile;
+  if (selectedCartridgeFile) setStatus("Картридж вставлен · готов к запуску");
 });
+$("chooseCartridge")?.addEventListener("click", () => romInput.click());
+$("homeCartridge")?.addEventListener("click", () => romInput.click());
+$("playGameBtn")?.addEventListener("click", () => {
+  if (selectedCartridgeFile) loadRom(selectedCartridgeFile);
+  else romInput.click();
+});
+$("homeSettings")?.addEventListener("click", () => advancedToggleBtn.click());
+$("homePicto")?.addEventListener("click", () => setStatus("PictoChat доступен после загрузки совместимого приложения"));
+$("homeDownload")?.addEventListener("click", () => setStatus("Download Play · выбери картридж с поддержкой этой функции"));
+$("openLidBtn")?.addEventListener("click", () => $("dsDevice")?.classList.remove("closed"));
+$("closeLidBtn")?.addEventListener("click", () => $("dsDevice")?.classList.toggle("closed"));
+$("fullscreenMirror")?.addEventListener("click", () => fullscreenBtn.click());
+$("settingsMirror")?.addEventListener("click", () => advancedToggleBtn.click());
+document.querySelectorAll("[data-click-target]").forEach((button) => {
+  button.addEventListener("click", () => $(button.dataset.clickTarget)?.click());
+});
+$("clock") && setInterval(() => {
+  $("clock").textContent = new Date().toLocaleTimeString("ru-RU", {hour:"2-digit",minute:"2-digit"}) + "　▮▮▮　100%";
+}, 15000);
 
 
 ciaInput.addEventListener("change", () => {
