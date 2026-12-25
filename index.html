@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Pocket DS — браузерная консоль Nintendo DS. Запускай собственные ROM-файлы и homebrew в браузере.">
+  <title>Pocket DS — Browser Console</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0c111b;
+      --panel: #151e2d;
+      --panel-2: #1d293b;
+      --line: #2b3a50;
+      --ink: #edf3fa;
+      --muted: #9eacbf;
+      --accent: #9ce3ce;
+      --accent-ink: #10251f;
+      --gold: #f0c77b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 50% -15%, rgba(84, 125, 163, .22), transparent 55%),
+        var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: var(--accent); }
+    .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 42px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+    .brand { display: flex; align-items: center; gap: 13px; min-width: 0; }
+    .mark {
+      width: 48px; height: 48px; border: 2px solid #64748b; border-radius: 15px;
+      display: grid; place-items: center; background: linear-gradient(145deg, #34465d, #172234);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 8px 24px rgba(0,0,0,.24);
+      font-size: 24px;
+    }
+    .brand-name { font-weight: 850; letter-spacing: .11em; font-size: 17px; }
+    .brand-sub { color: var(--muted); font-size: 11px; letter-spacing: .17em; margin-top: 3px; }
+    .tag { border: 1px solid var(--line); background: rgba(21,30,45,.8); color: var(--muted); border-radius: 999px; padding: 8px 12px; font-size: 12px; white-space: nowrap; }
+    .intro { margin-bottom: 18px; }
+    h1 { margin: 0 0 8px; font-size: clamp(27px, 5vw, 42px); letter-spacing: -.04em; }
+    .intro p { color: var(--muted); line-height: 1.65; margin: 0; max-width: 720px; }
+    .console-shell {
+      padding: 12px; border: 1px solid #42536b; border-radius: 24px;
+      background: linear-gradient(145deg, #27364b, #121b29 70%);
+      box-shadow: 0 25px 70px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.12);
+    }
+    .console-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 3px 5px 12px; color: #b6c4d5; font-size: 11px; letter-spacing: .14em; }
+    .lights { display:flex; gap:6px; align-items:center; }
+    .light { height:7px; width:7px; border-radius:50%; background:#7892a9; box-shadow:0 0 10px rgba(156,227,206,.3); }
+    .screen-frame { overflow: hidden; border-radius: 14px; background: #070b12; border: 1px solid #060a10; }
+    iframe { display:block; width:100%; height: min(78vh, 880px); min-height: 620px; border:0; background:#080d15; }
+    .console-bottom { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 5px 2px; color:#aab8ca; font-size:12px; }
+    .launch {
+      display:inline-flex; justify-content:center; align-items:center; gap:8px;
+      padding:11px 16px; border-radius:12px; background:var(--accent); color:var(--accent-ink);
+      text-decoration:none; font-weight:800; font-size:14px; border:0;
+    }
+    .launch:hover { filter:brightness(1.05); }
+    .info-grid { display:grid; grid-template-columns: 1.1fr 1fr; gap:14px; margin-top:18px; }
+    .card { border:1px solid var(--line); border-radius:18px; padding:18px; background:rgba(21,30,45,.78); }
+    .card h2 { margin:0 0 10px; font-size:15px; }
+    .card p, .card li { color:var(--muted); font-size:13px; line-height:1.6; }
+    .card p { margin:0; }
+    .card ol { margin:0; padding-left:19px; }
+    .card li + li { margin-top:5px; }
+    .keys { display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; }
+    kbd { border:1px solid #46566b; border-bottom-width:2px; border-radius:7px; padding:4px 8px; background:#111a28; color:#dce7f3; font:600 11px ui-monospace, monospace; }
+    .note { margin-top:14px; border-left:3px solid var(--gold); padding:10px 13px; background:rgba(240,199,123,.07); color:#c6b99f; font-size:12px; line-height:1.6; border-radius:0 10px 10px 0; }
+    footer { display:flex; flex-wrap:wrap; gap:8px 18px; justify-content:space-between; margin-top:20px; color:#78879b; font-size:11px; line-height:1.6; }
+    footer a { color:#a7d8cb; }
+    @media (max-width: 700px) {
+      .wrap { width:min(100% - 20px, 1120px); padding-top:16px; }
+      header { margin-bottom:18px; }
+      .tag { font-size:10px; padding:7px 9px; }
+      .console-shell { padding:7px; border-radius:18px; }
+      .console-top { padding:3px 4px 9px; }
+      iframe { height: 76vh; min-height: 570px; }
+      .console-bottom { align-items:flex-start; flex-direction:column; padding:10px 4px 3px; }
+      .launch { width:100%; }
+      .info-grid { grid-template-columns:1fr; gap:10px; }
+      .card { padding:15px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="brand">
+        <div class="mark" aria-hidden="true">▣</div>
+        <div>
+          <div class="brand-name">POCKET DS</div>
+          <div class="brand-sub">BROWSER CONSOLE</div>
+        </div>
+      </div>
+      <div class="tag">Nintendo DS · WebAssembly</div>
+    </header>
+
+    <section class="intro">
+      <h1>Твоя DS — прямо в браузере.</h1>
+      <p>Загрузи совместимый файл игры в окне эмулятора ниже. Игры не входят в этот сайт: используй собственные файлы, на которые у тебя есть право, или бесплатные homebrew-проекты.</p>
+    </section>
+
+    <section class="console-shell" aria-label="Окно эмулятора Nintendo DS">
+      <div class="console-top">
+        <span>POCKET DS / PLAY MODE</span>
+        <span class="lights" aria-label="Эмулятор"><i class="light"></i><i class="light"></i><i class="light"></i></span>
+      </div>
+      <div class="screen-frame">
+        <iframe
+          src="https://josepilas.github.io/pilas-melonds/"
+          title="Pilas-melonDS — эмулятор Nintendo DS"
+          loading="eager"
+          referrerpolicy="no-referrer"
+          allow="autoplay; fullscreen; gamepad"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="console-bottom">
+        <span>Эмулятор загружается с проекта Pilas-melonDS.</span>
+        <a class="launch" href="https://josepilas.github.io/pilas-melonds/" target="_blank" rel="noopener noreferrer">Открыть эмулятор отдельно ↗</a>
+      </div>
+    </section>
+
+    <section class="info-grid">
+      <article class="card">
+        <h2>Как запустить игру</h2>
+        <ol>
+          <li>Внутри окна эмулятора найди загрузку ROM и выбери файл <b>.nds</b>, <b>.dsi</b> или <b>.srl</b>.</li>
+          <li>Дождись загрузки, затем запусти игру в самом эмуляторе.</li>
+          <li>На телефоне используй сенсорные элементы управления; нижний экран DS принимает касания.</li>
+        </ol>
+      </article>
+      <article class="card">
+        <h2>Управление и сохранения</h2>
+        <p>Поддерживаются клавиатура, геймпад и сенсорный ввод. На компьютере назначения клавиш можно посмотреть и изменить в панели Inputs самого эмулятора. Сохранения и состояние игры хранятся браузером.</p>
+        <div class="keys" aria-label="Ввод">
+          <kbd>Keyboard</kbd><kbd>Gamepad</kbd><kbd>Touchscreen</kbd>
+        </div>
+      </article>
+    </section>
+
+    <div class="note">Если встроенное окно пустое или не запускается, нажми «Открыть эмулятор отдельно». На некоторых телефонах браузеру может понадобиться горизонтальная ориентация или полноэкранный режим. Не загружай в репозиторий ROM-файлы.</div>
+
+    <footer>
+      <span>Оболочка Pocket DS · размещена на GitHub Pages.</span>
+      <span>Эмулятор: <a href="https://github.com/josepilas/pilas-melonds" target="_blank" rel="noopener noreferrer">Pilas-melonDS</a> · лицензия MPL-2.0.</span>
+    </footer>
+  </main>
+</body>
+</html>
