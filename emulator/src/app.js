@@ -1489,7 +1489,8 @@ function applyStoredUiOptions() {
   applyAccent(storageGet(accentStorageKey, "mint"));
   applyCanvasSize(storageGet(canvasSizeStorageKey, "normal"));
   consoleModeSelect.value = storageGet(consoleModeStorageKey, "nds") === "dsi" ? "dsi" : "nds";
-  bootModeSelect.value = storageGet(bootModeStorageKey, "direct") === "firmware" ? "firmware" : "direct";
+  bootModeSelect.value = "direct";
+  storageSet(bootModeStorageKey, "direct");
   dsiDspHleInput.checked = storageGet(dsiDspHleStorageKey, "1") !== "0";
   dsiSdEnableInput.checked = storageGet(dsiSdEnableStorageKey, "1") !== "0";
   dsiSdSizeSelect.value = ["64", "128", "256", "512"].includes(storageGet(dsiSdSizeStorageKey, "128"))
@@ -2840,7 +2841,7 @@ ciaInput.addEventListener("change", () => {
 });
 
 bootMenuBtn.addEventListener("click", () => {
-  bootFirmwareMenu();
+  setStatus("FreeBIOS активен: игры запускаются напрямую. Для оригинального меню Nintendo требуется собственная прошивка DS Lite.");
 });
 
 pauseBtn.addEventListener("click", async () => {
@@ -3038,7 +3039,9 @@ dsiDspHleInput.addEventListener("change", () => {
 
 bootModeSelect.addEventListener("change", () => {
   applyBootOptions();
-  setStatus(bootModeSelect.value === "firmware" ? "Firmware menu boot selected" : "Direct boot selected");
+  bootModeSelect.value = "direct";
+  applyBootOptions();
+  setStatus("FreeBIOS: прямой запуск игры");
 });
 
 dsiSdEnableInput.addEventListener("change", () => {

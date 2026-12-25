@@ -99,7 +99,7 @@ body.power-off #topScreenCanvas,body.power-off #bottomScreenCanvas,body.power-of
   <div class="actions">
     <label class="file-button">Картридж<input id="romInput" type="file" accept=".nds,.dsi,.srl,application/octet-stream"></label>
     <label class="file-button">Установить .cia<input id="ciaInput" type="file" accept=".cia,application/octet-stream"></label>
-    <button id="bootMenuBtn" type="button" disabled>Меню запуска</button>
+    <button id="bootMenuBtn" type="button" disabled>О FreeBIOS</button>
     <button id="pauseBtn" type="button" disabled>Пауза</button>
     <button id="resetBtn" type="button" disabled>Перезапуск</button>
     <button id="audioBtn" type="button" disabled>Звук</button>
@@ -301,8 +301,8 @@ body.power-off #topScreenCanvas,body.power-off #bottomScreenCanvas,body.power-of
               <label>
                 Запуск
                 <select id="bootModeSelect">
-                  <option value="direct">Прямой запуск игры</option>
-                  <option value="firmware">Меню прошивки</option>
+                  <option value="direct">Прямой запуск игры (FreeBIOS)</option>
+                  <option value="firmware" disabled>Оригинальное меню (нужна прошивка DS)</option>
                 </select>
               </label>
               <label class="check-row">
