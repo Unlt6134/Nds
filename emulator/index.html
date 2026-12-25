@@ -502,5 +502,16 @@ body.power-off #topScreenCanvas,body.power-off #bottomScreenCanvas,body.power-of
  </section>
 </main>
 
+<div id="stateModal" class="modal-backdrop" hidden>
+    <div class="state-modal" role="dialog" aria-modal="true" aria-labelledby="stateModalTitle">
+      <div class="modal-head">
+        <strong id="stateModalTitle">Сохранения игры</strong>
+        <button id="stateModalCloseBtn" type="button" aria-label="Закрыть">Закрыть</button>
+      </div>
+      <div id="stateSlotList" class="slot-list"></div>
+    </div>
+  </div>
+
+
 <script type="module" src="./src/app.js"></script>
 </body></html>
